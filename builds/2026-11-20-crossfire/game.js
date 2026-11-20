@@ -528,6 +528,7 @@
   const demo = qs.get('demo'), lv0 = +(qs.get('level') || demo || 1);
   if (demo) { save.seen = true; hideOv(); loadLevel(lv0, true); if (qs.has('treat')) setTimeout(() => $('btnApprove').click(), 200); }
   else { loadLevel(lv0 >= 1 && lv0 <= 5 ? lv0 : 1); showIntro(); }
+  if (qs.has('uitest')) { const t = document.createElement('script'); t.src = 'tests/uitest.js'; document.body.appendChild(t); }
   if (qs.has('probe')) {
     setTimeout(() => {
       const cnt = (cv) => { const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 0; i < d.length; i += 4 * 17) if (d[i] > 40 || d[i + 1] > 40) n++; return n; };

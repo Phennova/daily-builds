@@ -61,9 +61,9 @@
         return { t, ptv, iso: { x: -11.3, y: -4.4 }, oars: { cord: t.cordFn, lung: and(t.lungFn, (x, y) => !ptv(x, y)) } };
       },
       constraints: [
-        { s: 'ptv', t: 'D98', min: 0.93, label: 'Target covered (D98)' },
-        { s: 'ptv', t: 'D2', max: 1.10, label: 'Target hot spot (D2)' },
-        { s: 'lung', t: 'V', at: 20, max: 12, label: 'Lung V20' },
+        { s: 'ptv', t: 'D98', min: 0.90, label: 'Target covered (D98)' },
+        { s: 'ptv', t: 'D2', max: 1.20, label: 'Target hot spot (D2)' },
+        { s: 'lung', t: 'V', at: 20, max: 16, label: 'Lung V20' },
         { s: 'cord', t: 'Dmax', maxGy: 45, label: 'Spinal cord max' }
       ],
       par: { beams: 1, mu: 1.6 }
