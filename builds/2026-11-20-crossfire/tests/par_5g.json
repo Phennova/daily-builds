@@ -1,0 +1,1 @@
+{"pass":true,"plan":{"beams":[{"angle":230,"energy":15,"segs":[{"a":-2.75,"b":2.5,"w":1.035}]}],"gate":true},"mu":1.0349174503010312,"nseg":1,"results":["Target covered through the breath (D98): 100% (min 93%)","Target hot spot (D2): 107% (limit 110%)","Lung V20: 21% (limit 22%)","Spinal cord max: 0.9 Gy (limit 45)","Heart mean: 3.2 Gy (limit 26)"]}
