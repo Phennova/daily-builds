@@ -64,6 +64,11 @@ you thought of but did not build.
 - ground-delay | game | ATCSCC traffic manager plans a Ground Delay Program (rate, scope tiers, duration) under a probabilistic storm-clearance forecast; deterministic queue diagram, over-control vs airborne holding (cf. FAA nationwide ground stop 2026-11-13) | queueing, stochastic ground holding | 4/3/4 on 2026-11-15 (aviation ops; space from irops)
 - brocot | game | Achille Brocot's 1861 gear-ratio method (Stern-Brocot tree): hit moon-phase, sidereal-day and Antikythera Metonic 235/19 ratios with factorable tooth counts, meshing involute gears run for centuries on the dials (cf. Show HN Carton Clock, 2026-11-15) | number theory, procedural gears | 4/4/4 on 2026-11-15 (rational approximation like hoot; space it)
 - escapement | toy | design a cardboard pendulum clock's escapement and pendulum, watch it keep (or lose) time (Carton Clock) | pendulum ODE, impulse physics | 3/4/3 on 2026-11-15
+- trap-profile | game | be the Ford-class Advanced Arresting Gear (and EMALS): shape the braking/launch force curve per aircraft (F/A-18E, F-35C, MQ-25), cable-wave hook-load spike, runout and G limits (cf. F-35C cleared for Ford-class, 2026-11-19) | dynamics sim, curve drawing UI | 4/3/4 on 2026-11-20 (naval aviation)
+- vcs3-patch | game | rebuild Oxygene-era sounds on an EMS VCS3 pin matrix; spectrogram-match scoring (cf. "The Making of Oxygene", HN 2026-11-20) | WebAudio subtractive synth, spectral distance | 4/4/3 on 2026-11-20 (audio; space from hoot)
+- step-climb | game | A321XLR oceanic crossing: request step climbs as fuel burns, buffet margin vs optimum level, NAT tracks and winds (cf. Simple Flying, 2026-11-12) | performance model | 3/3/4 on 2026-11-20
+- radiant | game | triangulate Leonid meteors from two all-sky cameras, recover the radiant and the orbit back to 55P/Tempel-Tuttle | spherical geometry, orbit determination | 4/4/3 on 2026-11-20
+- encode-block | game | off-by-one base64 output sizing into a heap overflow (cf. OpenSSL EVP_EncodeBlock CVE-2026-121481, 2026-11-20) | heap sim, security education | 3/3/4 on 2026-11-20 (security; space it)
 - (blink-survey is topical again: 280-year-orbit dwarf planet candidate, HN 2026-11-12)
 - (reentry-footprint could also cover the Nov 2026 "save Hubble" reboost story: plan a reboost before decay)
 
