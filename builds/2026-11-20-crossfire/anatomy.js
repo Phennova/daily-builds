@@ -155,7 +155,8 @@
       const order = [0, 1, 7, 2, 6, 3, 5, 4], phases = [];
       for (const k of order) {
         const f = 0.5 * (1 - Math.cos(2 * Math.PI * k / 8)); // 0 = exhale
-        const ox = b.motion.dx * f, oy = b.motion.dy * f;
+        const mlen = Math.hypot(b.motion.dx, b.motion.dy), h = 0.9 * Math.sin(2 * Math.PI * k / 8); // hysteresis loop: the tumour returns by a different path
+        const ox = b.motion.dx * f - b.motion.dy / mlen * h, oy = b.motion.dy * f + b.motion.dx / mlen * h;
         const base = circ(0, 0, 1.5);
         void base;
         phases.push(raster((x, y) => b.ptv(x - ox, y - oy)));
