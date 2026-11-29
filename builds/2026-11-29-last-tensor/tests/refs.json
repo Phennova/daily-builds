@@ -1,0 +1,1711 @@
+{
+ "templates": [
+  {
+   "template": "gemma3",
+   "conv": "single",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<bos>",
+    "eos_token": "<eos>"
+   },
+   "ok": "<bos><start_of_turn>user\nHello! What is 2+2?<end_of_turn>\n<start_of_turn>model\n"
+  },
+  {
+   "template": "gemma3",
+   "conv": "single",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<bos>",
+    "eos_token": "<eos>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<bos><start_of_turn>user\nHello! What is 2+2?<end_of_turn>\n<start_of_turn>model\n"
+  },
+  {
+   "template": "gemma3",
+   "conv": "system",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<bos>",
+    "eos_token": "<eos>"
+   },
+   "ok": "<bos><start_of_turn>user\nYou are terse.\n\nHi<end_of_turn>\n<start_of_turn>model\nHello.<end_of_turn>\n<start_of_turn>user\nName a planet.<end_of_turn>\n<start_of_turn>model\n"
+  },
+  {
+   "template": "gemma3",
+   "conv": "system",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<bos>",
+    "eos_token": "<eos>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<bos><start_of_turn>user\nYou are terse.\n\nHi<end_of_turn>\n<start_of_turn>model\nHello.<end_of_turn>\n<start_of_turn>user\nName a planet.<end_of_turn>\n<start_of_turn>model\n"
+  },
+  {
+   "template": "gemma3",
+   "conv": "think",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<bos>",
+    "eos_token": "<eos>"
+   },
+   "ok": "<bos><start_of_turn>user\nQ1<end_of_turn>\n<start_of_turn>model\n<think>\nhmm\n</think>\n\nA1<end_of_turn>\n<start_of_turn>user\nQ2 ünïcødé<end_of_turn>\n<start_of_turn>model\n"
+  },
+  {
+   "template": "gemma3",
+   "conv": "think",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<bos>",
+    "eos_token": "<eos>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<bos><start_of_turn>user\nQ1<end_of_turn>\n<start_of_turn>model\n<think>\nhmm\n</think>\n\nA1<end_of_turn>\n<start_of_turn>user\nQ2 ünïcødé<end_of_turn>\n<start_of_turn>model\n"
+  },
+  {
+   "template": "llama32",
+   "conv": "single",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|begin_of_text|>",
+    "eos_token": "<|eot_id|>"
+   },
+   "ok": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 29 Nov 2026\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nHello! What is 2+2?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+  },
+  {
+   "template": "llama32",
+   "conv": "single",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|begin_of_text|>",
+    "eos_token": "<|eot_id|>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nEnvironment: ipython\nCutting Knowledge Date: December 2023\nToday Date: 29 Nov 2026\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\n\nRespond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.Do not use variables.\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"get_weather\",\n        \"description\": \"Get the weather for a city\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"city\": {\n                    \"type\": \"string\"\n                }\n            },\n            \"required\": [\n                \"city\"\n            ]\n        }\n    }\n}\n\nHello! What is 2+2?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+  },
+  {
+   "template": "llama32",
+   "conv": "system",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|begin_of_text|>",
+    "eos_token": "<|eot_id|>"
+   },
+   "ok": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 29 Nov 2026\n\nYou are terse.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nHi<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nHello.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nName a planet.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+  },
+  {
+   "template": "llama32",
+   "conv": "system",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|begin_of_text|>",
+    "eos_token": "<|eot_id|>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nEnvironment: ipython\nCutting Knowledge Date: December 2023\nToday Date: 29 Nov 2026\n\nYou are terse.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\n\nRespond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.Do not use variables.\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"get_weather\",\n        \"description\": \"Get the weather for a city\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"city\": {\n                    \"type\": \"string\"\n                }\n            },\n            \"required\": [\n                \"city\"\n            ]\n        }\n    }\n}\n\nHi<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nHello.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nName a planet.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+  },
+  {
+   "template": "llama32",
+   "conv": "think",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|begin_of_text|>",
+    "eos_token": "<|eot_id|>"
+   },
+   "ok": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 29 Nov 2026\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nQ1<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n<think>\nhmm\n</think>\n\nA1<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nQ2 ünïcødé<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+  },
+  {
+   "template": "llama32",
+   "conv": "think",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|begin_of_text|>",
+    "eos_token": "<|eot_id|>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nEnvironment: ipython\nCutting Knowledge Date: December 2023\nToday Date: 29 Nov 2026\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\n\nRespond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.Do not use variables.\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"get_weather\",\n        \"description\": \"Get the weather for a city\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"city\": {\n                    \"type\": \"string\"\n                }\n            },\n            \"required\": [\n                \"city\"\n            ]\n        }\n    }\n}\n\nQ1<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n<think>\nhmm\n</think>\n\nA1<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nQ2 ünïcødé<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+  },
+  {
+   "template": "mistral",
+   "conv": "single",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<s>",
+    "eos_token": "</s>"
+   },
+   "ok": "<s>[INST] Hello! What is 2+2? [/INST]"
+  },
+  {
+   "template": "mistral",
+   "conv": "single",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<s>",
+    "eos_token": "</s>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<s>[INST] Hello! What is 2+2? [/INST]"
+  },
+  {
+   "template": "mistral",
+   "conv": "system",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<s>",
+    "eos_token": "</s>"
+   },
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  {
+   "template": "mistral",
+   "conv": "system",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<s>",
+    "eos_token": "</s>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  {
+   "template": "mistral",
+   "conv": "think",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<s>",
+    "eos_token": "</s>"
+   },
+   "ok": "<s>[INST] Q1 [/INST]<think>\nhmm\n</think>\n\nA1</s>[INST] Q2 ünïcødé [/INST]"
+  },
+  {
+   "template": "mistral",
+   "conv": "think",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<s>",
+    "eos_token": "</s>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<s>[INST] Q1 [/INST]<think>\nhmm\n</think>\n\nA1</s>[INST] Q2 ünïcødé [/INST]"
+  },
+  {
+   "template": "phi35",
+   "conv": "single",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<s>",
+    "eos_token": "<|endoftext|>"
+   },
+   "ok": "<|user|>\nHello! What is 2+2?<|end|>\n<|assistant|>\n"
+  },
+  {
+   "template": "phi35",
+   "conv": "single",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<s>",
+    "eos_token": "<|endoftext|>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<|user|>\nHello! What is 2+2?<|end|>\n<|assistant|>\n"
+  },
+  {
+   "template": "phi35",
+   "conv": "system",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<s>",
+    "eos_token": "<|endoftext|>"
+   },
+   "ok": "<|system|>\nYou are terse.<|end|>\n<|user|>\nHi<|end|>\n<|assistant|>\nHello.<|end|>\n<|user|>\nName a planet.<|end|>\n<|assistant|>\n"
+  },
+  {
+   "template": "phi35",
+   "conv": "system",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<s>",
+    "eos_token": "<|endoftext|>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<|system|>\nYou are terse.<|end|>\n<|user|>\nHi<|end|>\n<|assistant|>\nHello.<|end|>\n<|user|>\nName a planet.<|end|>\n<|assistant|>\n"
+  },
+  {
+   "template": "phi35",
+   "conv": "think",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<s>",
+    "eos_token": "<|endoftext|>"
+   },
+   "ok": "<|user|>\nQ1<|end|>\n<|assistant|>\n<think>\nhmm\n</think>\n\nA1<|end|>\n<|user|>\nQ2 ünïcødé<|end|>\n<|assistant|>\n"
+  },
+  {
+   "template": "phi35",
+   "conv": "think",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<s>",
+    "eos_token": "<|endoftext|>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<|user|>\nQ1<|end|>\n<|assistant|>\n<think>\nhmm\n</think>\n\nA1<|end|>\n<|user|>\nQ2 ünïcødé<|end|>\n<|assistant|>\n"
+  },
+  {
+   "template": "qwen3",
+   "conv": "single",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|endoftext|>",
+    "eos_token": "<|im_end|>"
+   },
+   "ok": "<|im_start|>user\nHello! What is 2+2?<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "template": "qwen3",
+   "conv": "single",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|endoftext|>",
+    "eos_token": "<|im_end|>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<|im_start|>system\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"description\": \"Get the weather for a city\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nHello! What is 2+2?<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "template": "qwen3",
+   "conv": "system",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|endoftext|>",
+    "eos_token": "<|im_end|>"
+   },
+   "ok": "<|im_start|>system\nYou are terse.<|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\nHello.<|im_end|>\n<|im_start|>user\nName a planet.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "template": "qwen3",
+   "conv": "system",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|endoftext|>",
+    "eos_token": "<|im_end|>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<|im_start|>system\nYou are terse.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"description\": \"Get the weather for a city\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\nHello.<|im_end|>\n<|im_start|>user\nName a planet.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "template": "qwen3",
+   "conv": "think",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|endoftext|>",
+    "eos_token": "<|im_end|>"
+   },
+   "ok": "<|im_start|>user\nQ1<|im_end|>\n<|im_start|>assistant\nA1<|im_end|>\n<|im_start|>user\nQ2 ünïcødé<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "template": "qwen3",
+   "conv": "think",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|endoftext|>",
+    "eos_token": "<|im_end|>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<|im_start|>system\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"description\": \"Get the weather for a city\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nQ1<|im_end|>\n<|im_start|>assistant\nA1<|im_end|>\n<|im_start|>user\nQ2 ünïcødé<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "template": "r1qwen",
+   "conv": "single",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<｜begin▁of▁sentence｜>",
+    "eos_token": "<｜end▁of▁sentence｜>"
+   },
+   "ok": "<｜begin▁of▁sentence｜><｜User｜>Hello! What is 2+2?<｜Assistant｜><think>\n"
+  },
+  {
+   "template": "r1qwen",
+   "conv": "single",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<｜begin▁of▁sentence｜>",
+    "eos_token": "<｜end▁of▁sentence｜>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<｜begin▁of▁sentence｜><｜User｜>Hello! What is 2+2?<｜Assistant｜><think>\n"
+  },
+  {
+   "template": "r1qwen",
+   "conv": "system",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<｜begin▁of▁sentence｜>",
+    "eos_token": "<｜end▁of▁sentence｜>"
+   },
+   "ok": "<｜begin▁of▁sentence｜>You are terse.<｜User｜>Hi<｜Assistant｜>Hello.<｜end▁of▁sentence｜><｜User｜>Name a planet.<｜Assistant｜><think>\n"
+  },
+  {
+   "template": "r1qwen",
+   "conv": "system",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<｜begin▁of▁sentence｜>",
+    "eos_token": "<｜end▁of▁sentence｜>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<｜begin▁of▁sentence｜>You are terse.<｜User｜>Hi<｜Assistant｜>Hello.<｜end▁of▁sentence｜><｜User｜>Name a planet.<｜Assistant｜><think>\n"
+  },
+  {
+   "template": "r1qwen",
+   "conv": "think",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<｜begin▁of▁sentence｜>",
+    "eos_token": "<｜end▁of▁sentence｜>"
+   },
+   "ok": "<｜begin▁of▁sentence｜><｜User｜>Q1<｜Assistant｜>\n\nA1<｜end▁of▁sentence｜><｜User｜>Q2 ünïcødé<｜Assistant｜><think>\n"
+  },
+  {
+   "template": "r1qwen",
+   "conv": "think",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<｜begin▁of▁sentence｜>",
+    "eos_token": "<｜end▁of▁sentence｜>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<｜begin▁of▁sentence｜><｜User｜>Q1<｜Assistant｜>\n\nA1<｜end▁of▁sentence｜><｜User｜>Q2 ünïcødé<｜Assistant｜><think>\n"
+  },
+  {
+   "template": "smollm2",
+   "conv": "single",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|im_start|>",
+    "eos_token": "<|im_end|>"
+   },
+   "ok": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nHello! What is 2+2?<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "template": "smollm2",
+   "conv": "single",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Hello! What is 2+2?"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|im_start|>",
+    "eos_token": "<|im_end|>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nHello! What is 2+2?<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "template": "smollm2",
+   "conv": "system",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|im_start|>",
+    "eos_token": "<|im_end|>"
+   },
+   "ok": "<|im_start|>system\nYou are terse.<|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\nHello.<|im_end|>\n<|im_start|>user\nName a planet.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "template": "smollm2",
+   "conv": "system",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "system",
+      "content": "You are terse."
+     },
+     {
+      "role": "user",
+      "content": "Hi"
+     },
+     {
+      "role": "assistant",
+      "content": "Hello."
+     },
+     {
+      "role": "user",
+      "content": "Name a planet."
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|im_start|>",
+    "eos_token": "<|im_end|>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<|im_start|>system\nYou are terse.<|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\nHello.<|im_end|>\n<|im_start|>user\nName a planet.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "template": "smollm2",
+   "conv": "think",
+   "tools": false,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|im_start|>",
+    "eos_token": "<|im_end|>"
+   },
+   "ok": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nQ1<|im_end|>\n<|im_start|>assistant\n<think>\nhmm\n</think>\n\nA1<|im_end|>\n<|im_start|>user\nQ2 ünïcødé<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "template": "smollm2",
+   "conv": "think",
+   "tools": true,
+   "ctx": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Q1"
+     },
+     {
+      "role": "assistant",
+      "content": "<think>\nhmm\n</think>\n\nA1"
+     },
+     {
+      "role": "user",
+      "content": "Q2 ünïcødé"
+     }
+    ],
+    "add_generation_prompt": true,
+    "bos_token": "<|im_start|>",
+    "eos_token": "<|im_end|>",
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "get_weather",
+       "description": "Get the weather for a city",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "city"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "ok": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nQ1<|im_end|>\n<|im_start|>assistant\n<think>\nhmm\n</think>\n\nA1<|im_end|>\n<|im_start|>user\nQ2 ünïcødé<|im_end|>\n<|im_start|>assistant\n"
+  }
+ ],
+ "snippets": [
+  {
+   "src": "{{ 'a' ~ 1 ~ none ~ true }}",
+   "ctx": {},
+   "ok": "a1NoneTrue"
+  },
+  {
+   "src": "{{ [1, 'b', none, true] }}|{{ {'k': 'v', 'n': 2} }}",
+   "ctx": {},
+   "ok": "[1, 'b', None, True]|{'k': 'v', 'n': 2}"
+  },
+  {
+   "src": "{% for x in xs %}{{ loop.index }}{{ x }}{% if not loop.last %},{% endif %}{% endfor %}",
+   "ctx": {
+    "xs": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "ok": "1a,2b,3c"
+  },
+  {
+   "src": "{% for x in xs if x > 1 %}{{ x }}{{ loop.length }}{% else %}empty{% endfor %}",
+   "ctx": {
+    "xs": [
+     1,
+     2,
+     3
+    ]
+   },
+   "ok": "2232"
+  },
+  {
+   "src": "{% for x in [] %}x{% else %}empty{% endfor %}",
+   "ctx": {},
+   "ok": "empty"
+  },
+  {
+   "src": "{{ xs[::-1] }}{{ xs[1:] }}{{ xs[-1] }}{{ 'hello'[1:4] }}{{ 'hello'[::-2] }}",
+   "ctx": {
+    "xs": [
+     1,
+     2,
+     3
+    ]
+   },
+   "ok": "[3, 2, 1][2, 3]3ellolh"
+  },
+  {
+   "src": "{%- set ns = namespace(n=0) -%}{% for i in range(5) %}{% set ns.n = ns.n + i %}{% endfor %}{{ ns.n }}",
+   "ctx": {},
+   "ok": "10"
+  },
+  {
+   "src": "{% set n = 0 %}{% for i in range(3) %}{% set n = n + 1 %}{% endfor %}{{ n }}",
+   "ctx": {},
+   "ok": "0"
+  },
+  {
+   "src": "  {% if true %}\n    yes\n  {% endif %}\nend\n",
+   "ctx": {},
+   "ok": "    yes\nend"
+  },
+  {
+   "src": "a\n  {%- if true -%}\n   b   \n  {%- endif -%}\n  c",
+   "ctx": {},
+   "ok": "abc"
+  },
+  {
+   "src": "{{ ' x '|trim }}|{{ 'AbC'|lower }}|{{ 'abc'|upper }}|{{ [3,1,2]|sort|join(',') }}|{{ 'a,b'.split(',') }}",
+   "ctx": {},
+   "ok": "x|abc|ABC|1,2,3|['a', 'b']"
+  },
+  {
+   "src": "{{ m.content.split('</think>')[-1].lstrip('\\n') }}",
+   "ctx": {
+    "m": {
+     "content": "<think>x</think>\n\nanswer"
+    }
+   },
+   "ok": "answer"
+  },
+  {
+   "src": "{{ x is defined }}{{ y is defined }}{{ none is none }}{{ 'a' is string }}{{ 3 is number }}{{ d is mapping }}{{ l is iterable }}",
+   "ctx": {
+    "x": 1,
+    "d": {},
+    "l": []
+   },
+   "ok": "TrueFalseTrueTrueTrueTrueTrue"
+  },
+  {
+   "src": "{{ d|tojson }}|{{ d|tojson(indent=2) }}|{{ 'ü'|tojson }}",
+   "ctx": {
+    "d": {
+     "a": [
+      1,
+      2,
+      {
+       "b": null
+      }
+     ],
+     "c": true
+    }
+   },
+   "ok": "{\"a\": [1, 2, {\"b\": null}], \"c\": true}|{\n  \"a\": [\n    1,\n    2,\n    {\n      \"b\": null\n    }\n  ],\n  \"c\": true\n}|\"ü\""
+  },
+  {
+   "src": "{% macro greet(name, punct='!') %}Hi {{ name }}{{ punct }}{% endmacro %}{{ greet('Ann') }} {{ greet('Bo', '?') }}",
+   "ctx": {},
+   "ok": "Hi Ann! Hi Bo?"
+  },
+  {
+   "src": "{{ 7 // 2 }} {{ -7 // 2 }} {{ 7 % 3 }} {{ -7 % 3 }} {{ 2 ** 10 }}",
+   "ctx": {},
+   "ok": "3 -4 1 2 1024"
+  },
+  {
+   "src": "{{ 'x' if false else 'y' }}{{ 'z' if true }}",
+   "ctx": {},
+   "ok": "yz"
+  },
+  {
+   "src": "{% for k, v in d.items() %}{{ k }}={{ v }};{% endfor %}",
+   "ctx": {
+    "d": {
+     "a": 1,
+     "b": 2
+    }
+   },
+   "ok": "a=1;b=2;"
+  },
+  {
+   "src": "{{ users|map(attribute='name')|join(', ') }}|{{ users|selectattr('admin')|list|length }}|{{ users|rejectattr('admin')|map(attribute='name')|first }}",
+   "ctx": {
+    "users": [
+     {
+      "name": "a",
+      "admin": true
+     },
+     {
+      "name": "b",
+      "admin": false
+     }
+    ]
+   },
+   "ok": "a, b|1|b"
+  },
+  {
+   "src": "{{ messages|length - 1 }}{{ not 'a' in 'abc' }}{{ 'a' not in 'abc' }}",
+   "ctx": {
+    "messages": [
+     1,
+     2,
+     3
+    ]
+   },
+   "ok": "2FalseFalse"
+  },
+  {
+   "src": "{% for i in range(10) %}{% if i == 2 %}{% continue %}{% endif %}{% if i == 5 %}{% break %}{% endif %}{{ i }}{% endfor %}",
+   "ctx": {},
+   "ok": "0134"
+  },
+  {
+   "src": "{%- if x -%}\n  A\n{%- elif y -%}\n  B\n{%- else -%}\n  C\n{%- endif -%}",
+   "ctx": {
+    "x": false,
+    "y": true
+   },
+   "ok": "B"
+  },
+  {
+   "src": "{{ raise_exception('nope') }}",
+   "ctx": {},
+   "error": "TemplateError: nope"
+  },
+  {
+   "src": "{{ ''.__class__ }}",
+   "ctx": {},
+   "ok": ""
+  },
+  {
+   "src": "{{ undefined_thing.attr }}",
+   "ctx": {},
+   "error": "UndefinedError: 'undefined_thing' is undefined"
+  },
+  {
+   "src": "{{ strftime_now('%d %b %Y') }}|{{ strftime_now('%Y-%m-%d %A') }}",
+   "ctx": {},
+   "ok": "29 Nov 2026|2026-11-29 Sunday"
+  },
+  {
+   "src": "{% set x %}inner {{ 1 + 1 }}{% endset %}[{{ x }}]",
+   "ctx": {},
+   "ok": "[inner 2]"
+  },
+  {
+   "src": "{{ \"it's\" }}{{ ['it\\'s', 'a\"b'] }}",
+   "ctx": {},
+   "ok": "it's[\"it's\", 'a\"b']"
+  },
+  {
+   "src": "{{ 'ab' * 3 }}{{ [1] + [2] }}{{ 1.5 + 1 }}{{ 10 / 4 }}",
+   "ctx": {},
+   "ok": "ababab[1, 2]2.52.5"
+  },
+  {
+   "src": "{{ 'hello world'.title() }}|{{ 'hello'.replace('l', 'L') }}|{{ 'a  b c'.split() }}|{{ '  x'.rstrip() }}|{{ 'xxaxx'.strip('x') }}",
+   "ctx": {},
+   "ok": "Hello World|heLLo|['a', 'b', 'c']|  x|a"
+  },
+  {
+   "src": "{{ d.get('a') }}{{ d.get('zz', 'def') }}{{ d['a'] }}{{ d.a }}{{ d.missing is defined }}",
+   "ctx": {
+    "d": {
+     "a": 5
+    }
+   },
+   "ok": "5def55False"
+  },
+  {
+   "src": "{{ x|default('dflt') }}{{ ''|default('e', true) }}{{ none|string }}",
+   "ctx": {},
+   "ok": "dflteNone"
+  },
+  {
+   "src": "{%- for m in msgs -%}{%- if (m.role == 'user') != (loop.index0 % 2 == 0) -%}bad{%- endif -%}{{ m.role[0] }}{%- endfor -%}",
+   "ctx": {
+    "msgs": [
+     {
+      "role": "user"
+     },
+     {
+      "role": "assistant"
+     }
+    ]
+   },
+   "ok": "ua"
+  },
+  {
+   "src": "{{ text|indent(2) }}|{{ text|indent(2, true) }}",
+   "ctx": {
+    "text": "a\nb\n\nc"
+   },
+   "ok": "a\n  b\n\n  c|  a\n  b\n\n  c"
+  },
+  {
+   "src": "{# comment #}x{#- trim -#}  y",
+   "ctx": {},
+   "ok": "xy"
+  },
+  {
+   "src": "{% raw %}{{ not rendered }}{% endraw %}",
+   "ctx": {},
+   "ok": "{{ not rendered }}"
+  },
+  {
+   "src": "{{ (1, 2) }}{{ [1, 2] == [1, 2] }}{{ {'a': 1} == {'a': 1} }}{{ 1 == true }}",
+   "ctx": {},
+   "ok": "(1, 2)TrueTrueTrue"
+  },
+  {
+   "src": "{{ 'a' < 'b' }}{{ 3 > 2 > 1 }}{{ 1 < 2 < 1 }}",
+   "ctx": {},
+   "ok": "TrueTrueFalse"
+  },
+  {
+   "src": "{{ [1,2,3]|reverse|list }}{{ 'abc'|reverse }}{{ [1,2,2,3]|unique|list }}{{ [1,5,3]|max }}",
+   "ctx": {},
+   "ok": "[3, 2, 1]cba[1, 2, 3]5"
+  },
+  {
+   "src": "{%- set tools = tools if tools is defined else none -%}{{ tools is none }}",
+   "ctx": {},
+   "ok": "True"
+  },
+  {
+   "src": "{% if messages[0]['role'] == 'system' %}{% set loop_messages = messages[1:] %}{% else %}{% set loop_messages = messages %}{% endif %}{{ loop_messages|length }}",
+   "ctx": {
+    "messages": [
+     {
+      "role": "system"
+     },
+     {
+      "role": "user"
+     }
+    ]
+   },
+   "ok": "1"
+  }
+ ]
+}
