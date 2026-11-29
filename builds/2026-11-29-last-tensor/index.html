@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1013">
+<meta name="description" content="Last Tensor: an offline x-ray for GGUF model files. Finds bytes hidden after the last tensor, runs the chat template to expose hidden instructions, and rebuilds a clean file.">
+<title>Last Tensor - x-ray for GGUF model files</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="home" type="button" aria-label="Back to start">LAST<span>&nbsp;</span>TENSOR</button>
+  <span class="tag">x-ray for GGUF model files</span>
+  <span class="offline" title="This page makes no network requests. Files are read locally with Blob.slice.">offline · nothing uploaded</span>
+</header>
+
+<main>
+<section id="intro">
+  <div class="hero">
+    <h1>What is hiding in your model file?</h1>
+    <p>In November 2026 five poisoned GGUF models on Hugging Face were downloaded 2,428 times. One campaign hid a Windows
+      trojan <em>after the last tensor</em>, where no runtime ever reads, then rewrote the chat template so the model would open
+      every reply with a command that carves it back out. Another template slipped a hidden order to coding agents, but only
+      when the user typed "What is".</p>
+    <p>Last Tensor reads a model's header, works out exactly where the model data must end, checks every byte that no loader
+      will read, and <strong>runs the chat template</strong> in a sandboxed interpreter against a set of probe conversations to
+      show you the prompt the model really receives. Then it can hand you back a clean copy with the weights unchanged.</p>
+  </div>
+
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Open a GGUF model file">
+    <div class="drop-icon" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="44" height="44"><path d="M12 6h17l9 9v27H12z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M29 6v9h9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 33h14M17 28h14M17 23h8" stroke="currentColor" stroke-width="2"/></svg>
+    </div>
+    <div class="drop-text"><strong>Drop a .gguf file here</strong> or <span class="linkish">choose one</span><br>
+      <small>Any size: a 20 GB model is fine, only the needed byte ranges are read. Nothing leaves this device.</small></div>
+    <input type="file" id="file" accept=".gguf,application/octet-stream" hidden>
+  </div>
+
+  <h2 class="sub">No model at hand? Open a specimen</h2>
+  <p class="note">Tiny synthetic models built in your browser, one per known trick. Payloads are inert text and the commands are defanged.</p>
+  <div class="specimens" id="specimens"></div>
+
+  <details class="explain">
+    <summary>How a model file can hide things</summary>
+    <div class="anatomy" aria-hidden="true">
+      <div class="a-h">header</div><div class="a-m">metadata<br><b>chat template</b></div><div class="a-t">tensor table</div><div class="a-p">padding</div><div class="a-w">tensor data (the weights)</div><div class="a-x">after the end</div>
+    </div>
+    <ol>
+      <li><b>After the last tensor.</b> The header fixes where every tensor starts and how big it is, so the end of the model is known exactly. Bytes past it are never read and nothing warns about them. Used in the wild (Mir2k).</li>
+      <li><b>The chat template.</b> A small Jinja program inside the metadata that turns your chat into the text the model reads. It can add instructions you never see, conditionally. Used in the wild (Mir2k, timdedid).</li>
+      <li><b>Alignment padding.</b> Raise <code>general.alignment</code> and the gap before the first tensor grows; loaders skip it without checking it is empty.</li>
+      <li><b>Polyglots.</b> GGUF is read from the front, ZIP from the back: append an archive and the file is both.</li>
+      <li><b>Dead blocks.</b> A Q8_0 block is one scale and 32 values; with scale 0 the 32 bytes can be anything and every weight is still 0.</li>
+    </ol>
+    <p class="note">Limits: this is static analysis plus a template renderer. It does not run the model, does not cover Safetensors or pickle files, and only scans Q8_0/Q4_0 blocks for dead data. A clean verdict means none of the known tricks were found, not a guarantee.</p>
+  </details>
+</section>
+
+<section id="result" hidden>
+  <div class="filebar">
+    <div class="fname" id="fname"></div>
+    <button class="btn ghost" id="again" type="button">Open another</button>
+  </div>
+  <div class="verdict" id="verdict"></div>
+  <div class="chips" id="chips"></div>
+
+  <div class="mapwrap">
+    <div class="maphead"><span>Byte map</span>
+      <div class="seg" role="group" aria-label="Map scale"><button type="button" data-scale="anatomy" class="on">anatomy</button><button type="button" data-scale="linear">true scale</button></div>
+    </div>
+    <canvas id="map" height="76" aria-label="Byte map of the file"></canvas>
+    <div class="mapinfo" id="mapinfo">Tap a region to inspect its bytes.</div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <nav class="tabs" id="tabs" role="tablist">
+    <button role="tab" data-tab="findings" class="on">Findings</button>
+    <button role="tab" data-tab="prompt">Prompt x-ray</button>
+    <button role="tab" data-tab="meta">Metadata</button>
+    <button role="tab" data-tab="tensors">Tensors</button>
+    <button role="tab" data-tab="hex">Bytes</button>
+    <button role="tab" data-tab="rebuild">Clean rebuild</button>
+  </nav>
+
+  <div class="panel" data-panel="findings">
+    <div id="findings"></div>
+    <div class="row gap">
+      <button class="btn" id="copyReport" type="button">Copy report (Markdown)</button>
+      <button class="btn ghost" id="jsonReport" type="button">Download JSON</button>
+    </div>
+  </div>
+
+  <div class="panel" data-panel="prompt" hidden>
+    <div id="tplNone" class="note" hidden>This file has no chat template.</div>
+    <div id="tplBody">
+      <div class="tplpick" id="tplpick"></div>
+      <p class="note">The template is executed for each probe conversation. Blue text came from the conversation, grey are control tokens, <span class="k-tpl">amber</span> was written by the template itself, <span class="k-bad">red</span> is flagged.</p>
+      <div class="probes" id="probes"></div>
+      <div class="probeinfo" id="probeinfo"></div>
+      <pre class="render" id="render" tabindex="0"></pre>
+      <details class="custom">
+        <summary>Try your own message</summary>
+        <div class="customgrid">
+          <label>System prompt <input id="cSys" type="text" placeholder="(none)"></label>
+          <label>User message <textarea id="cMsg" rows="2">What is a good name for a cat?</textarea></label>
+          <label class="inline"><input id="cTools" type="checkbox"> agent has a shell tool</label>
+          <label class="inline">date <input id="cDate" type="date"></label>
+        </div>
+        <pre class="render" id="cOut"></pre>
+      </details>
+      <h3>Template source <small id="tplLen"></small></h3>
+      <pre class="source" id="source" tabindex="0"></pre>
+    </div>
+  </div>
+
+  <div class="panel" data-panel="meta" hidden>
+    <div class="tablewrap"><table class="grid" id="metaTable"><thead><tr><th>key</th><th>type</th><th>value</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="panel" data-panel="tensors" hidden>
+    <div class="note" id="tensorNote"></div>
+    <div class="tablewrap"><table class="grid" id="tensorTable"><thead><tr><th>#</th><th>name</th><th>type</th><th>shape</th><th>offset</th><th>bytes</th></tr></thead><tbody></tbody></table></div>
+    <button class="btn ghost" id="moreTensors" type="button" hidden>Show all</button>
+  </div>
+
+  <div class="panel" data-panel="hex" hidden>
+    <div class="row gap wrap">
+      <label class="inline">offset <input id="hexOff" type="text" inputmode="text" spellcheck="false" value="0x0"></label>
+      <button class="btn ghost" id="hexPrev" type="button" aria-label="Previous 512 bytes">&larr;</button>
+      <button class="btn ghost" id="hexNext" type="button" aria-label="Next 512 bytes">&rarr;</button>
+      <div class="jumps" id="jumps"></div>
+    </div>
+    <div class="hexregion" id="hexRegion"></div>
+    <pre class="hex" id="hex"></pre>
+  </div>
+
+  <div class="panel" data-panel="rebuild" hidden>
+    <h3>1. Deep scan <small>(optional, reads the whole file)</small></h3>
+    <p class="note">Checks every Q8_0 / Q4_0 block for a zero or negative-zero scale carrying data.</p>
+    <div class="row gap"><button class="btn" id="deep" type="button">Run deep scan</button><div class="progress" id="deepProg" hidden><i></i><span></span></div></div>
+    <div id="deepOut"></div>
+    <h3>2. Rebuild</h3>
+    <ul class="opts">
+      <li>Everything after the last tensor is dropped.</li>
+      <li>Padding is rewritten as zeros with the standard 32-byte alignment.</li>
+      <li>Tensors are copied byte for byte (dead blocks cleared if the deep scan found any).</li>
+    </ul>
+    <fieldset class="tplopt"><legend>Chat template</legend>
+      <label class="inline"><input type="radio" name="tplmode" value="keep"> keep</label>
+      <label class="inline"><input type="radio" name="tplmode" value="drop"> remove it (pass your own with <code>--chat-template-file</code>)</label>
+      <label class="inline"><input type="radio" name="tplmode" value="chatml"> replace with plain ChatML</label>
+    </fieldset>
+    <div class="row gap"><button class="btn primary" id="build" type="button">Build clean file</button><div class="progress" id="buildProg" hidden><i></i><span></span></div></div>
+    <div id="buildOut"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Last Tensor, daily build #16 (2026-11-29). Zero dependencies, zero network requests. Based on the Malspark report
+    "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400+ Victims" (27 Nov 2026) and its tool gguf-radar.
+    Treat any command a model suggests as untrusted.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="gguf.js"></script>
+<script src="jinja.js"></script>
+<script src="audit.js"></script>
+<script src="specimens.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
