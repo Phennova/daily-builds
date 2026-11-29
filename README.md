@@ -23,6 +23,7 @@ screenshot.
 | 13 | 2026-11-12 | [Hoot](builds/2026-11-12-hoot/) | Game (1951 delay-line computer music, number-theory packing, WebAudio click trains) | [Play](https://phennova.github.io/daily-builds/builds/2026-11-12-hoot/) |
 | 14 | 2026-11-13 | [Local Only](builds/2026-11-13-local-only/) | Game (protocol reverse engineering, dissector-as-forger, right to repair) | [Play](https://phennova.github.io/daily-builds/builds/2026-11-13-local-only/) |
 | 15 | 2026-11-20 | [Crossfire](builds/2026-11-20-crossfire/) | Game (radiotherapy treatment planning, dose physics, IMRT) | [Play](https://phennova.github.io/daily-builds/builds/2026-11-20-crossfire/) |
+| 16 | 2026-11-29 | [Last Tensor](builds/2026-11-29-last-tensor/) | Tool (GGUF model-file x-ray, chat-template renderer, clean rebuild) | [Open](https://phennova.github.io/daily-builds/builds/2026-11-29-last-tensor/) |
 
 ## Rules of the house
 - Nothing basic: each build needs a distinctive idea, not a clone with a coat of paint.

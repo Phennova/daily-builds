@@ -566,3 +566,17 @@
   }
   boot();
 })();
+
+// ?layout: report horizontal overflow and the widest offending elements (dev aid, used in headless checks)
+if (/[?&]layout\b/.test(location.search)) {
+  setTimeout(() => {
+    const W = document.documentElement.clientWidth, bad = [];
+    document.querySelectorAll('body *').forEach(e => {
+      const r = e.getBoundingClientRect();
+      if (r.width && r.right > W + 1 && getComputedStyle(e).position !== 'fixed') bad.push(e.tagName + '.' + e.className + ' ' + Math.round(r.right));
+    });
+    const d = document.createElement('pre'); d.id = 'layout';
+    d.textContent = 'LAYOUT W=' + W + ' scrollW=' + document.documentElement.scrollWidth + ' bad=' + bad.length + '\n' + bad.slice(0, 8).join('\n');
+    document.body.appendChild(d);
+  }, 500);
+}
