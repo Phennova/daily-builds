@@ -70,6 +70,10 @@ you thought of but did not build.
 - step-climb | game | A321XLR oceanic crossing: request step climbs as fuel burns, buffet margin vs optimum level, NAT tracks and winds (cf. Simple Flying, 2026-11-12) | performance model | 3/3/4 on 2026-11-20
 - radiant | game | triangulate Leonid meteors from two all-sky cameras, recover the radiant and the orbit back to 55P/Tempel-Tuttle | spherical geometry, orbit determination | 4/4/3 on 2026-11-20
 - encode-block | game | off-by-one base64 output sizing into a heap overflow (cf. OpenSSL EVP_EncodeBlock CVE-2026-121481, 2026-11-20) | heap sim, security education | 3/3/4 on 2026-11-20 (security; space it)
+- shannon-bet | game | you are the language model: bet probability on the next character, an arithmetic coder visibly narrows its interval, score in bits/char vs an n-gram model and gzip (cf. HN "Language Modeling Is Compression", 2026-11-29) | arithmetic coding, n-gram model, data viz | 4/4/4 on 2026-11-29 (strong; do soon)
+- webrtc-skim | game | Black Friday checkout page: find the card skimmer exfiltrating via a WebRTC data channel that CSP connect-src misses, then write the policy that stops it (cf. HN 2026-11-27) | fake DOM/devtools, CSP sim, security education | 3/3/4 on 2026-11-29
+- s-minus-p | game | locate the M5.0 Manhattan Beach quake (2026-11-28) from synthetic seismograms: pick P/S, Wadati diagram, local magnitude | seismology, waveform synthesis | 3/3/4 on 2026-11-29 (circles like light-alibi; space it)
+- tape-athon | game | program a 1980s store-PA cassette (Kmart Tape-Athon tapes, HN 2026-11-29): segues, ad slots on the clock, tempo by daypart | scheduling, WebAudio | 2/3/4 on 2026-11-29
 - (blink-survey is topical again: 280-year-orbit dwarf planet candidate, HN 2026-11-12)
 - (reentry-footprint could also cover the Nov 2026 "save Hubble" reboost story: plan a reboost before decay)
 
