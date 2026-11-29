@@ -1,0 +1,3 @@
+# test fixtures must keep their exact bytes (chat templates are whitespace-sensitive)
+*.jinja -text
+*.json -text
