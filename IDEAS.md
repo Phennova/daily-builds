@@ -75,6 +75,11 @@ you thought of but did not build.
 - webrtc-skim | game | Black Friday checkout page: find the card skimmer exfiltrating via a WebRTC data channel that CSP connect-src misses, then write the policy that stops it (cf. HN 2026-11-27) | fake DOM/devtools, CSP sim, security education | 3/3/4 on 2026-11-29
 - s-minus-p | game | locate the M5.0 Manhattan Beach quake (2026-11-28) from synthetic seismograms: pick P/S, Wadati diagram, local magnitude | seismology, waveform synthesis | 3/3/4 on 2026-11-29 (circles like light-alibi; space it)
 - tape-athon | game | program a 1980s store-PA cassette (Kmart Tape-Athon tapes, HN 2026-11-29): segues, ad slots on the clock, tempo by daypart | scheduling, WebAudio | 2/3/4 on 2026-11-29
+- small-d | game | WebPKI key auditor after the eMudhra d=4 CA key incident (hboeck, HN 2026-12-04): hunt weak keys in a cert dump with real attacks: baby-step giant-step / Pollard kangaroo (visible hops, distinguished-point traps) on a real curve for tiny ECDSA d, Wiener continued fractions for small RSA d, batch GCD for shared primes, Fermat for close primes, ECDSA nonce reuse; prove it by signing a revocation | BigInt ECC/RSA, security education | 4/4/4 on 2026-12-04 (strong; security - next non-security day after)
+- sea-cow | game | Commander Islands 1741-1768: kelp/urchin/otter/sea-cow trophic cascade on a cellular kelp grid while fur hunters arrive; can any quota save Steller's sea cow? (NHM, HN 2026-12-03) | cellular automaton ecology, history | 4/3/3 on 2026-12-04
+- clock-print | game | anti-cheat analyst identifies blitz players from move timings alone (think-time features, tilt after losses) (healeycodes, HN 2026-12-03) | stats, data viz | 3/3/4 on 2026-12-04
+- mailbox-os | game | wire an actor-model OS (no threads, only mailboxes) so keyboard->WM->terminal messages flow without deadlock, then hot-swap a module without losing state (timdbg DbgOS, HN 2026-12-03) | message-passing sim | 3/3/4 on 2026-12-04
+- (shannon-bet -> being built 2026-12-04 as 27-for-1, with Cover & King's 1978 27-for-1 gambling framing)
 - (blink-survey is topical again: 280-year-orbit dwarf planet candidate, HN 2026-11-12)
 - (reentry-footprint could also cover the Nov 2026 "save Hubble" reboost story: plan a reboost before decay)
 
