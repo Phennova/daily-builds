@@ -360,7 +360,7 @@
     }
     (function loop() {
       if (G.busy) { setTimeout(loop, 20); return; }
-      if (G.done || G.i >= steps) { if (!G.done) { var t = stage(); [t[0], t[0], t[1]].forEach(function (s) { G.chips.push(s); }); refresh(); } return; }
+      if (G.done || G.i >= steps) { if (G.done && Q.has('dec')) { setTimeout(function () { $(Q.get('dec') === 'bad' ? 'btnCorrupt' : 'btnDecode').click(); setTimeout(function () { document.title = 'DEC ' + $('decoded').textContent; }, 1500); }, 300); } if (!G.done) { var t = stage(); [t[0], t[0], t[1]].forEach(function (s) { G.chips.push(s); }); refresh(); } return; }
       var t = stage(); G.chips = [t[0], t[0], t[1], t[2]]; if (G.i % 7 === 3) G.chips.push('S');
       bet(); setTimeout(loop, 20);
     })();
