@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1a15">
+<title>27 for 1 - bet on the next letter, compress the text</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <button id="btnHome" class="ghost" aria-label="Tables">Tables</button>
+    <h1>27 <span>for</span> 1</h1>
+    <button id="btnMute" class="ghost" aria-label="Sound on/off" aria-pressed="false">Sound on</button>
+  </header>
+
+  <section id="title">
+    <p class="lede">You are sitting at Thomas Cover's 1978 betting table. A hidden sentence appears one character at a time. Before each one, spread your chips over the letters you think come next. The house pays <b>27 for 1</b> on the winner.</p>
+    <ul class="how">
+      <li><b>Tap keys</b> to stack chips (or type). <b>BET</b> locks them in. A bet with no chips is a plain hedge.</li>
+      <li>Your capital is multiplied by 27 x (share you put on the right letter). All-in and right: x26. Wrong: almost nothing left.</li>
+      <li><b>The twist:</b> your bets drive a real arithmetic coder. Every table ends with a compressed file of the text, and a decoder that rebuilds it from your bets.</li>
+    </ul>
+    <h2>Tables</h2>
+    <div id="tableList"></div>
+    <p class="fine">Rivals: a PPM Markov model trained on <i>Sherlock Holmes</i>, and real gzip (deflate). Reference points: uniform guessing costs 4.75 bits a character, plain ASCII 8, Shannon's 1951 test subject about 1.3, Cover and King's best gambler about the same.</p>
+    <div id="selftest" class="fine" hidden></div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="topline"><span id="tableName"></span><span id="progress"></span></div>
+    <div id="main">
+      <div id="left">
+        <div id="tiles" aria-live="polite"></div>
+        <div id="feedback"></div>
+        <div class="barwrap"><canvas id="bar" height="64"></canvas></div>
+        <div class="tapewrap"><span class="lbl">file</span><div id="tape"></div></div>
+        <div class="chartwrap"><canvas id="chart" height="84"></canvas></div>
+      </div>
+      <div id="right">
+        <div id="stats">
+          <div><span class="lbl">your capital</span><b id="capital">x1</b><small id="capBits">0.0 bits saved</small></div>
+          <div><span class="lbl">bits / char</span><b id="bpc">-</b><small id="uni">uniform 4.75</small></div>
+          <div><span class="lbl">markov</span><b id="mCap">x1</b><small id="mBpc">-</small></div>
+        </div>
+        <div id="kbd"></div>
+        <div id="actions">
+          <button id="btnSpread" class="sec">Spread</button>
+          <button id="btnClear" class="sec">Clear</button>
+          <button id="btnBet" class="primary">BET</button>
+        </div>
+        <div id="betinfo" class="fine"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <h2 id="resTitle"></h2>
+    <div id="resStars" class="stars"></div>
+    <p id="resText" class="restext"></p>
+    <div id="resBars"></div>
+    <p id="resNote" class="fine"></p>
+    <div class="filebox">
+      <div class="lbl">your file (<span id="fileBits"></span> bits) as hex</div>
+      <code id="hex"></code>
+      <div class="row">
+        <button id="btnDecode" class="sec">Decode it</button>
+        <button id="btnCorrupt" class="sec">Flip one bit, decode</button>
+        <button id="btnCopy" class="sec">Copy hex</button>
+      </div>
+      <div id="decoded" class="restext" aria-live="polite"></div>
+    </div>
+    <div class="row">
+      <button id="btnAgain" class="sec">Play again</button>
+      <button id="btnNext" class="primary">Next table</button>
+    </div>
+  </section>
+</div>
+<script src="coder.js"></script>
+<script src="model.js"></script>
+<script src="corpus.js"></script>
+<script src="texts.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
