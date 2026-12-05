@@ -17,7 +17,7 @@
     <div id="hGoal">pulls 0 / 5</div>
   </div>
   <div class="hcol gauge" aria-label="Piston sag gauge">
-    <div class="glab"><span id="hSagLab">sag</span> <b id="hSag">0.0 mm</b></div>
+    <div class="glab"><span id="hSagLab">sag</span> <b id="hSag">0.00</b><span id="hBud" class="bud"></span><span id="hUnit" class="unit"> mm</span></div>
     <div class="gbar"><i id="hSagBar"></i><s id="hSagMax"></s></div>
   </div>
   <button id="bPol" class="ib" aria-label="Toggle polariscope" title="Polariscope on/off">&#9680;</button>
@@ -50,6 +50,7 @@
       Go past the red mark on the sag gauge and the table fails.</li>
     <li>Wait for the pack to settle between pulls. <b>&#9680;</b> switches between room light and the polariscope.</li>
   </ul>
+  <canvas class="legend" aria-label="A rattler is dark, a lightly loaded disc shows a few fringes, a force-chain disc shows dense rainbow fringes"></canvas>
   <h2>The physics</h2>
   <p>Each disc is a soft elastic body in a discrete-element simulation (spring-dashpot contacts with Coulomb friction).
   The stress inside a disc is the sum of the Flamant solutions for each contact force, and the polariscope shows
@@ -62,6 +63,7 @@
   <p class="tno" id="cNo">Table 1</p>
   <h2 id="cName">Bench</h2>
   <p id="cText"></p>
+  <canvas class="legend" aria-hidden="true"></canvas>
   <p class="goal" id="cGoal"></p>
   <button id="bStart" class="big">Start</button>
 </section>

@@ -44,7 +44,7 @@
 
   function fitView() {
     const b = worldBounds();
-    const top = 64, bot = 52;
+    const top = 64, bot = G.lv.goal.flashes && cw < 700 ? 104 : 52; // keep the flash button off the pack on phones
     const sx = (cw - 20) / (b.x1 - b.x0), sy = (ch - top - bot) / (b.y1 - b.y0);
     const ppu = Math.max(4, Math.min(sx, sy));
     const ox = (cw - (b.x1 - b.x0) * ppu) / 2 - b.x0 * ppu;
@@ -151,7 +151,7 @@
     show('bFlash', !!G.lv.goal.flashes);
     $('bPol').classList.toggle('off', !G.polar);
     $('bPol').disabled = !!G.lv.goal.flashes;
-    setStatus(G.lv.goal.flashes ? 'Use a flash to see the chains' : 'Hold a dark disc to pull it', 3);
+    setStatus(G.lv.goal.flashes ? 'Use a flash to see the chains' : G.lv.goal.type === 'drain' ? 'Hold the keystone of the arch to pull it' : 'Hold a dark disc to pull it', 3);
     updHud();
   }
 
@@ -161,7 +161,7 @@
     const lv = G.lv, g = lv.goal;
     $('hName').textContent = lv.name;
     let s;
-    if (g.type === 'drain') s = 'drained ' + Math.min(G.W.escaped, g.count) + ' / ' + g.count + ' \u00b7 pulls ' + G.pulls + ' / ' + g.maxPulls;
+    if (g.type === 'drain') s = 'out ' + Math.min(G.W.escaped, g.count) + '/' + g.count + ' \u00b7 pulls ' + G.pulls + '/' + g.maxPulls;
     else if (g.type === 'endless') s = 'pulls ' + G.pulls + ' \u00b7 best ' + (save.best || 0);
     else s = 'pulls ' + G.pulls + ' / ' + g.quota;
     $('hGoal').textContent = s;
@@ -169,12 +169,15 @@
     $('hSagLab').textContent = isDrain ? 'arch' : (lv.def.type === 'vise' ? 'jaw creep' : 'sag');
     if (isDrain) {
       $('hSag').textContent = G.W.maxSpeed() > 0.05 ? 'flowing' : 'jammed';
+      $('hBud').textContent = ''; $('hUnit').textContent = '';
       $('hSagBar').style.width = Math.min(100, 100 * G.W.escaped / g.count) + '%';
       $('hSagBar').className = '';
       $('hSagMax').style.left = '99%';
     } else {
       const sag = Math.max(0, Sim.sag(G.W, G.info));
-      $('hSag').textContent = (sag * MM).toFixed(2) + ' / ' + (g.budget * MM).toFixed(1) + ' mm';
+      $('hSag').textContent = (sag * MM).toFixed(2);
+      $('hUnit').textContent = ' mm';
+      $('hBud').textContent = ' / ' + (g.budget * MM).toFixed(1);
       const f = sag / (g.budget * 1.25);
       $('hSagBar').style.width = Math.min(100, f * 100) + '%';
       $('hSagBar').className = sag > g.budget ? 'bad' : sag > g.budget * 0.5 ? 'warn' : '';
@@ -252,8 +255,8 @@
       const n = G.pulls - 1; // the last pull broke it
       stars = n >= 18 ? 3 : n >= 12 ? 2 : n >= 6 ? 1 : 0;
       if (n > (save.best || 0)) save.best = n;
-      $('rHead').textContent = n + ' discs pulled';
-      txt = 'The pack held for ' + n + ' pulls before pull ' + G.pulls + ' broke a chain. Clean pulls (dark discs): ' + G.clean + '. Best: ' + save.best + '.';
+      $('rHead').textContent = n + (n === 1 ? ' disc' : ' discs') + ' pulled';
+      txt = 'The pack held for ' + n + (n === 1 ? ' pull' : ' pulls') + ' before pull ' + G.pulls + ' broke a chain. Clean pulls (dark discs): ' + G.clean + '. Best: ' + (save.best || 0) + '.';
       save.seed = (save.seed || 1) + 1;
     } else if (G.win) {
       if (g.type === 'drain') {
@@ -317,12 +320,16 @@
     const W = G.W;
     let mx = 0;
     for (let k = 0; k < W.n; k++) if (W.alive[k] && pullable(k)) mx = Math.max(mx, W.load[k]);
-    if (W.load[i] < 0.2 * mx) G.clean++;
+    const ratio = mx > 0 ? W.load[i] / mx : 0;
+    if (ratio < 0.2) G.clean++;
+    if (G.lv.goal.type === 'drain') setStatus(ratio > 0.5 ? 'Heavily stressed disc out' : ratio < 0.2 ? 'That one was a rattler' : 'Moderately loaded disc out', 1.4);
+    else setStatus(ratio < 0.2 ? 'Clean: a rattler' : ratio < 0.5 ? 'That disc carried some load...' : 'A force-chain disc! Brace...', 1.4);
+    const hue = G.lv.goal.type === 'drain' ? '255,240,200' : ratio < 0.2 ? '150,255,190' : ratio < 0.5 ? '255,220,120' : '255,120,110';
     const c = G.cache[i];
     G.ghosts.push({ x: W.x[i], y: W.y[i], r: W.r[i], t: 0, img: c && c.cv && c.polar === effPolar() ? c.cv : null });
     for (let k = 0; k < 10; k++) {
       const a = Math.random() * 6.283;
-      G.sparks.push({ x: W.x[i] + Math.cos(a) * W.r[i], y: W.y[i] + Math.sin(a) * W.r[i], vx: Math.cos(a) * 3, vy: Math.sin(a) * 3, t: 0 });
+      G.sparks.push({ x: W.x[i] + Math.cos(a) * W.r[i], y: W.y[i] + Math.sin(a) * W.r[i], vx: Math.cos(a) * 3, vy: Math.sin(a) * 3, t: 0, hue });
     }
     W.remove(i);
     G.pulls++; G.ready = false; G.quiet = 0;
@@ -474,7 +481,7 @@
       ctx.globalAlpha = 1;
     }
     for (const p of G.sparks) {
-      ctx.fillStyle = 'rgba(255,240,200,' + Math.max(0, 1 - p.t / 0.4) + ')';
+      ctx.fillStyle = 'rgba(' + p.hue + ',' + Math.max(0, 1 - p.t / 0.4) + ')';
       ctx.fillRect(sx(p.x) - 1.5, sy(p.y) - 1.5, 3, 3);
     }
     // hold ring
@@ -533,6 +540,34 @@
     }
     nextFrame();
   }
+
+  // ---------- legend: what a rattler vs a chain disc looks like (rendered with the real optics) ----------
+  function drawLegend(cvs) {
+    const scale = 26, R = 1, S = Math.ceil(2 * R * scale) + 2, gap = 34;
+    const kinds = [
+      { lab: 'rattler', sub: 'no load', cs: [{ px: 0, py: -1, fx: 0, fy: 0.06 }, { px: 0.7, py: 0.71, fx: -0.03, fy: -0.03 }] },
+      { lab: 'light', sub: 'some load', cs: [{ px: 0, py: 1, fx: 0, fy: -0.9 }, { px: 0, py: -1, fx: 0, fy: 0.9 }] },
+      { lab: 'force chain', sub: 'carries the weight', cs: [{ px: 0, py: 1, fx: 0, fy: -3.2 }, { px: -0.5, py: -0.866, fx: 1.7, fy: 2.95 }, { px: 0.94, py: -0.34, fx: -1.0, fy: 0.36 }] }
+    ];
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    const Wd = kinds.length * (S + gap), Hd = S + 40;
+    cvs.width = Wd * d; cvs.height = Hd * d; cvs.style.width = Wd + 'px'; cvs.style.height = Hd + 'px';
+    const c = cvs.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
+    const tmp = document.createElement('canvas'); tmp.width = tmp.height = S;
+    const tx = tmp.getContext('2d'), img = tx.createImageData(S, S);
+    kinds.forEach((k, n) => {
+      img.data.fill(0);
+      Optics.renderDisc(img.data, S, R, scale, k.cs, 1, 0);
+      tx.putImageData(img, 0, 0);
+      const x = n * (S + gap) + gap / 2;
+      c.drawImage(tmp, x, 2);
+      c.fillStyle = '#e6e2da'; c.font = '600 12px system-ui, sans-serif'; c.textAlign = 'center';
+      c.fillText(k.lab, x + S / 2, S + 18);
+      c.fillStyle = '#8a879a'; c.font = '11px system-ui, sans-serif';
+      c.fillText(k.sub, x + S / 2, S + 33);
+    });
+  }
+  document.querySelectorAll('canvas.legend').forEach(drawLegend);
 
   // ---------- menus ----------
   function buildTables() {
@@ -596,14 +631,20 @@
   const demo = params.get('demo');
   setTimeout(() => {
     if (demo) {
-      const k = Math.max(0, Math.min(LEVELS.length - 1, (+demo || 2) - 1));
+      const k = demo === 'r' ? 'random' : Math.max(0, Math.min(LEVELS.length - 1, (+demo || 2) - 1));
       openCard(k);
       setTimeout(() => {
         startPlay(true);
-        if (LEVELS[k].goal.flashes) G.flashT = 99;
+        if (G.lv.goal.flashes) G.flashT = 99;
         show('status', false);
       }, 60);
-    } else toTitle();
+    } else {
+      toTitle();
+      // screenshot hooks: ?show=how opens the how-to panel, ?show=cardN opens table N's card
+      const sh = params.get('show') || '';
+      if (sh === 'how') $('bHow').click();
+      else if (/^card\d$/.test(sh)) openCard(Math.min(LEVELS.length - 1, +sh.slice(4) - 1));
+    }
   }, 20);
   window.__rattlers = G;
 })();

@@ -20,9 +20,11 @@ button.link { background: none; border: none; color: #9a97a8; text-decoration: u
 .hcol { display: flex; flex-direction: column; min-width: 0; }
 #hName { font-weight: 650; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #hGoal { color: #b9b5c6; font-size: 13px; white-space: nowrap; }
-.gauge { flex: 1; max-width: 260px; margin-left: auto; }
+.gauge { flex: 1; min-width: 64px; max-width: 260px; margin-left: auto; }
+.glab span, .glab b { white-space: nowrap; }
 .glab { font-size: 12px; color: #b9b5c6; display: flex; justify-content: space-between; }
-.glab b { color: #e6e2da; font-weight: 600; }
+.glab b { color: #e6e2da; font-weight: 600; margin-left: auto; }
+.glab .bud, .glab .unit { color: #8a879a; white-space: pre; }
 .gbar { position: relative; height: 8px; background: #23222c; border-radius: 4px; overflow: hidden; margin-top: 3px; }
 .gbar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #7fd3a4; border-radius: 4px; transition: background .2s; }
 .gbar i.warn { background: #f0c35a; }
@@ -55,10 +57,12 @@ button.link { background: none; border: none; color: #9a97a8; text-decoration: u
 .tables button { text-align: left; padding: 8px 10px; font-size: 13px; }
 .tables button small { display: block; color: #ffd36b; letter-spacing: .1em; }
 .tables button:disabled { opacity: .35; cursor: default; }
+canvas.legend { position: static; display: block; margin: 4px auto 12px; max-width: 100%; }
 .stars { font-size: 34px; letter-spacing: .15em; color: #ffd36b; margin: 2px 0 6px; }
 .stars span { color: #3a3946; }
 @media (max-width: 480px) {
   .panel h1 { font-size: 34px; }
   .gauge { max-width: 140px; }
+  .glab .bud { display: none; }
   #hGoal { font-size: 12px; }
 }

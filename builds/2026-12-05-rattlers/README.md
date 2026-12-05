@@ -13,6 +13,9 @@ carrying almost no load) stay dark. Pull discs out one at a time without letting
 - **Press and hold** a disc (about a third of a second, until the ring closes) to pull it out. Works with touch and mouse.
 - More fringes = more force. Dark discs are safe; pulling a bright chain disc buckles the chain and the piston drops.
 - Wait for the pack to settle between pulls (status line at the bottom).
+- After each pull the status line tells you what you pulled (a rattler, a loaded disc, or a force-chain disc), and the
+  sparks are green, amber or red to match. The how-to panel and each table card show the three cases rendered with the
+  same optics as the game.
 - `◐` / `P` switches between room light and the polariscope, `♫` / `M` mutes, `F` fires a flash on the Blackout table,
   `Esc` returns to the menu.
 
@@ -53,7 +56,8 @@ node tests/levels.test.js     # every table: a "pull the least loaded" bot clear
 node tests/contrast.js        # dark / mid / bright disc counts per table
 bash tests/browser_bots.sh    # plays every table in headless Edge through the real hold-to-pull UI (?bot= hook)
 ```
-`index.html?demo=N` jumps straight into table N (used for screenshots); `tests/phone.html` frames it at 390x844.
+`index.html?demo=N` jumps straight into table N (`?demo=r` for a random bench; add `&bot=least|most` to let a bot play),
+`?show=how` / `?show=cardN` open the how-to panel or a table card (used for screenshots); `tests/phone.html` frames it at 390x844.
 
 ## Limits
 - Not tested on a physical iPhone; touch input was only exercised through pointer events in desktop Edge.
