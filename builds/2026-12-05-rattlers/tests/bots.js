@@ -37,7 +37,13 @@ function runDrain(lv, mode) {
     }
     if (best < 0) break;
     W.remove(best); pulls++;
-    W.settle(60, 0.003);
+    // same "ready" rule as the game: 60 steps per frame, quiet for 12 frames
+    let quiet = 0, frames = 0;
+    while (frames++ < 4000 && W.escaped < lv.goal.count) {
+      for (let k = 0; k < 60; k++) W.step();
+      if (W.maxSpeed() < 0.012) quiet++; else quiet = 0;
+      if (quiet > 12) break;
+    }
   }
   return { jammed, prejam: info.prejam, pulls, escaped: W.escaped, left: W.aliveCount() };
 }
