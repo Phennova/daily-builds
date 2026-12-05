@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#050507">
+<title>Rattlers - read the force chains</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Photoelastic disc pack"></canvas>
+
+<header id="hud" hidden>
+  <button id="bMenu" class="ib" aria-label="Menu" title="Menu">&#9776;</button>
+  <div class="hcol">
+    <div id="hName">Table</div>
+    <div id="hGoal">pulls 0 / 5</div>
+  </div>
+  <div class="hcol gauge" aria-label="Piston sag gauge">
+    <div class="glab"><span id="hSagLab">sag</span> <b id="hSag">0.0 mm</b></div>
+    <div class="gbar"><i id="hSagBar"></i><s id="hSagMax"></s></div>
+  </div>
+  <button id="bPol" class="ib" aria-label="Toggle polariscope" title="Polariscope on/off">&#9680;</button>
+  <button id="bMute" class="ib" aria-label="Mute" title="Mute">&#9835;</button>
+</header>
+<div id="status" hidden></div>
+<button id="bFlash" class="flash" hidden>FLASH POLARISCOPE <b id="flashN">3</b></button>
+
+<section id="title" class="panel">
+  <h1>RATTLERS</h1>
+  <p class="sub">a photoelastic force-chain puzzle</p>
+  <p>A box of clear plastic discs under a heavy piston, lit through crossed polarisers. Stress turns into
+  rainbow fringes: <b>bright discs carry the load</b>, dark ones are <b>rattlers</b> that carry almost nothing.
+  Pull discs out without letting the piston sag.</p>
+  <div class="row">
+    <button id="bPlay" class="big">Play</button>
+    <button id="bHow">How it works</button>
+  </div>
+  <div id="tables" class="tables"></div>
+  <p class="fine">Fringes are computed every frame from the simulated contact forces (Flamant point loads + stress-optic law).</p>
+</section>
+
+<section id="how" class="panel" hidden>
+  <h2>How to play</h2>
+  <ul>
+    <li><b>Press and hold</b> a disc until the ring closes to pull it out of the pack.</li>
+    <li>More fringes = more force. A disc in a <b>force chain</b> shows tight rainbow rings near its contacts.
+      A <b>rattler</b> is nearly black. Pull rattlers and the pack does not notice.</li>
+    <li>Pull a chain disc and the chain buckles: the pack rearranges and the piston <b>sags</b>.
+      Go past the red mark on the sag gauge and the table fails.</li>
+    <li>Wait for the pack to settle between pulls. <b>&#9680;</b> switches between room light and the polariscope.</li>
+  </ul>
+  <h2>The physics</h2>
+  <p>Each disc is a soft elastic body in a discrete-element simulation (spring-dashpot contacts with Coulomb friction).
+  The stress inside a disc is the sum of the Flamant solutions for each contact force, and the polariscope shows
+  I = sin&sup2;(&pi;(&sigma;<sub>1</sub>&minus;&sigma;<sub>2</sub>)hC/&lambda;) for red, green and blue light, which is
+  why high-stress fringes go rainbow. Granular physicists measure real contact forces this way.</p>
+  <button id="bHowBack" class="big">Got it</button>
+</section>
+
+<section id="card" class="panel" hidden>
+  <p class="tno" id="cNo">Table 1</p>
+  <h2 id="cName">Bench</h2>
+  <p id="cText"></p>
+  <p class="goal" id="cGoal"></p>
+  <button id="bStart" class="big">Start</button>
+</section>
+
+<section id="result" class="panel" hidden>
+  <h2 id="rHead">Table cleared</h2>
+  <div id="rStars" class="stars"></div>
+  <p id="rText"></p>
+  <div class="row">
+    <button id="bRetry">Retry</button>
+    <button id="bNext" class="big">Next table</button>
+  </div>
+  <button id="bTables" class="link">All tables</button>
+</section>
+
+<noscript><p class="panel">Rattlers needs JavaScript.</p></noscript>
+<script src="sim.js"></script>
+<script src="optics.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
