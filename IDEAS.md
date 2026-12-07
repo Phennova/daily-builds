@@ -87,7 +87,7 @@ you thought of but did not build.
 - human-please | game | California's human-support law (HN 2026-12-05): a DTMF phone tree engineered to deflect you; map the menu graph by ear and reach a human before the hold queue resets | WebAudio DTMF, hidden graph | 3/3/4 on 2026-12-05
 - one-time-sig | game | post-quantum secure boot with hash-based signatures (Show HN PQ secure boot for ESP32, 2026-12-05): reuse a Lamport/LMS one-time key and forge firmware from the leaked halves | hash-based sigs, security education | 4/3/4 on 2026-12-05 (security; space it)
 - bought-feed | game | dystopian launch agency (HN "Attention Costs $100k", 2026-12-05): seed creators in the first hour to beat a ranker that rewards fast engagement; can organic ever win? | ranking sim | 3/3/4 on 2026-12-05
-- (light-character -> being built 2026-12-07 as light-list: night pilotage with GPS jammed, timing + bearings + fixes)
+- (light-character -> BUILT 2026-12-07 as light-list: night pilotage with GPS jammed, timing + bearings + fixes)
 - fold-snow | toy | snowflake folding as prime factorisation (moultano, HN 2026-12-07) + Demaine fold-and-cut one-cut puzzles | polygon folding, raster unfold | 2/4/4 on 2026-12-07 (several fold-and-cut web toys already exist; needs a real twist)
 - alpine-lora | game | link an off-grid alpine hut by LoRa (jakobmaier, HN 2026-12-07): spreading factor vs airtime vs 1% duty cycle, Fresnel zone over a terrain profile, relays on ridges | link budget, terrain profile | 3/3/4 on 2026-12-07
 - port-contention | game | hyper-threading side channel (Intel HT flaw disclosure, HN 2026-12-07): leak a key from the sibling thread by timing execution-port contention; could merge with cache-whisper | security education, signal stats | 4/3/3 on 2026-12-07
