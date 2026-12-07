@@ -112,7 +112,7 @@
     {
       id: 5, route: [[1.0, 0.0], [1.0, 3.2], [1.0, 4.05]], name: 'Wreckers', time: '00:50',
       brief: 'Notice to Mariners: Hallin Point light is obscured by its headland from 340° to 015°. Fishermen say someone ' +
-        'has been showing a white light on the cliffs above the Mawes, the old wreckers' trick: a lantern that looks like ' +
+        'has been showing a white light on the cliffs above the Mawes, the old wreckers\' trick: a lantern that looks like ' +
         'the harbour light. Get into Mawgan. Every light you see must match its charted twin: rhythm, period, colour for ' +
         'your sector, and a bearing that agrees with the others.',
       tips: ['Mawgan Dir shows white ONLY on its approach line; off the line it is red or green.', 'Time the full period: 5 s is not 4 s.', 'A third bearing that blows the cocked hat apart means one light is lying.'],
