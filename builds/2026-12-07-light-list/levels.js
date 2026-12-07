@@ -21,7 +21,7 @@
         'Find Kessa Head and Morne Point on the horizon, time their flashes, take a bearing of each and plot a fix. ' +
         'Then enter Port Ellis in the WHITE sector of its directional light: red means you have strayed onto the Teeth, ' +
         'green onto Carr Ledge.',
-      tips: ['Tap a light on the horizon to take its bearing and start the stopwatch.', 'Watch a whole cycle, then tap the matching light on the chart.', 'Two crossing lines of position = a fix. Press FIX.', 'Drag from your position on the chart to plan a leg, then MAKE WAY.'],
+      tips: ['Tap a light on the horizon to take its bearing. Its flashes are drawn live in the strip below (the stopwatch button times anything you like).', 'Watch a whole cycle, then tap the matching light on the chart.', 'Two crossing lines of position = a fix. Press FIX.', 'Drag from your position on the chart to plan a leg, then MAKE WAY. Par is shown bottom-left of the horizon.'],
       start: { x: -1.6, y: -3.2 }, belief: { x: -0.9, y: -2.7 }, heading: 10,
       stream: null, charted: null, gps: 'jammed', legPar: 4,
       harbour: { x: 0, y: 4.35, r: 0.25, name: 'Port Ellis' },
@@ -42,7 +42,7 @@
       brief: 'Graia Reef lies across the approach to Brannoc. It is guarded by the four cardinal buoys: a North cardinal ' +
         'flashes quick continuously, East Q(3), South Q(6)+LFl, West Q(9): picture a clock face. Pass on the side the buoy ' +
         'is named for. The flood tide is setting west at about 1.5 kn: the tidal diamond is a forecast, not a promise.',
-      tips: ['Cardinal buoys: the number of quick flashes is the clock hour (3 = East, 6 = South, 9 = West).', 'Turn on "allow for stream" when you plan a leg; then re-fix, because the real stream differs.'],
+      tips: ['Cardinal buoys: the number of quick flashes is the clock hour (3 = East, 6 = South, 9 = West).', 'Press STREAM to allow for the charted stream when you plan a leg; then re-fix, because the real stream differs.'],
       start: { x: -0.8, y: -4.0 }, belief: { x: -0.2, y: -3.5 }, heading: 0,
       stream: { set: 262, drift: 1.6 }, charted: { set: 250, drift: 1.4, x: -2.4, y: -1.6 }, gps: 'jammed', legPar: 7,
       harbour: { x: 0.2, y: 4.35, r: 0.25, name: 'Brannoc' },
@@ -90,7 +90,7 @@
       brief: 'The jamming has stopped and the plotter has a fix again: 9 satellites, HDOP 0.8, everything looks healthy. ' +
         'Harbour control at Skerl warns that ships in this area have reported positions over land. Check the GPS against ' +
         'your own fixes before you trust it on the way in between Holm and the Ridge.',
-      tips: ['"Use GPS" sets your position from the receiver. Is it telling the truth?', 'If a three-bearing fix and the GPS disagree by more than a cocked hat, believe the lights.'],
+      tips: ['The GPS button sets your position from the receiver. Is it telling the truth?', 'If a three-bearing fix and the GPS disagree by more than a cocked hat, believe the lights.'],
       start: { x: 3.6, y: -3.6 }, belief: { x: 3.6, y: -3.6 }, heading: 315,
       stream: { set: 200, drift: 0.6 }, charted: { set: 200, drift: 0.5, x: 1.6, y: -2.6 }, gps: { mode: 'spoof', perLeg: 0.33, dir: 62, after: 1 }, legPar: 7,
       harbour: { x: -4.0, y: 3.0, r: 0.22, name: 'Skerl' },

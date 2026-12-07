@@ -5,7 +5,7 @@ Night pilotage with the GPS jammed. You are on the bridge of a small coaster. Th
 Play: https://phennova.github.io/daily-builds/builds/2026-12-07-light-list/
 
 ## How to play
-1. **Look.** Drag the horizon to look round (a full 360 degrees). Lights flash with their exact charted rhythm. Tap one to take its bearing and watch its on/off trace; tap again to average more sights.
+1. **Look.** Drag the horizon to look round (a full 360 degrees); the edges tell you how many lights are out of view each way. Lights flash with their exact charted rhythm. Tap one to take its bearing and watch its on/off trace; tap again to average more sights.
 2. **Identify.** Count flashes, time the period (stopwatch), notice the colour. Tap the matching light on the chart: the tooltip decodes the rhythm in plain English. Press PLOT to draw the line of position.
 3. **Fix.** Two lines give a fix, three give a cocked hat. A big hat means one of your identifications is wrong, or a light is lying.
 4. **Pass.** Drag from the orange ship marker to plan a leg (max 3 NM), optionally allow for the charted tidal stream, then MAKE WAY. The real stream differs from the chart, so re-fix after every leg.

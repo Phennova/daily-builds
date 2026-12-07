@@ -12,13 +12,14 @@
 
   // ---------------------------------------------------------------- state
   const S = { ni: 0, mode: 'title', T: 0, az: 0, binos: false, allowStream: false, instant: false };
-  const stars = (() => { const r = N.rng(7), a = []; for (let i = 0; i < 130; i++) a.push({ az: r() * 360, el: Math.pow(r(), 1.4), b: 0.25 + r() * 0.75, ph: r() * 6 }); return a; })();
+  const stars = (() => { const r = N.rng(7), a = []; for (let i = 0; i < 260; i++) a.push({ az: r() * 360, el: Math.pow(r(), 1.4), b: 0.2 + r() * 0.8, ph: r() * 6, big: r() < 0.06 }); return a; })();
   const saved = (() => { try { return JSON.parse(localStorage.getItem('lightlist.stars') || '{}'); } catch (e) { return {}; } })();
   function save() { try { localStorage.setItem('lightlist.stars', JSON.stringify(saved)); } catch (e) { /* private mode */ } }
 
   // ---------------------------------------------------------------- audio
   const A = { ctx: null, muted: false };
   function audioInit() {
+    if (A.ctx && A.ctx.state === 'suspended') { try { A.ctx.resume(); } catch (e) { /* ignore */ } }
     if (A.ctx || A.failed) return;
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -103,6 +104,7 @@
     const gj = n.gps === 'jammed';
     $('bGps').textContent = gj ? 'NO GPS' : 'GPS';
     $('bStream').disabled = busy || !n.charted; $('bStream').textContent = n.charted ? 'STREAM' : 'NO STREAM';
+    $('nightTag').textContent = 'NIGHT ' + n.id + ' - ' + n.name + ' - ' + n.time + '  |  LEGS ' + S.legs + '/' + n.legPar;
   }
   function finish(kind, extra) {
     S.mode = 'over'; S.exec = null; setEngine(false);
@@ -235,7 +237,7 @@
     for (const s of stars) {
       let x = (N.angDiff(s.az, az) / F + 0.5) * w; if (x < -2 || x > w + 2) continue;
       const y = (1 - s.el) * (hy - 26) + 24 * 0; const tw = REDUCED ? 1 : 0.75 + 0.25 * Math.sin(S.T * 2 + s.ph);
-      hx.fillStyle = 'rgba(210,225,255,' + (s.b * tw * 0.8).toFixed(2) + ')'; hx.fillRect(x, y + 20, sx + 0.5, sx + 0.5);
+      hx.fillStyle = 'rgba(210,225,255,' + (s.b * tw * 0.8).toFixed(2) + ')'; const sz = sx + (s.big ? 1.2 : 0.5); hx.fillRect(x, y + 20, sz, sz);
     }
     // land silhouette
     hx.fillStyle = '#02050a'; hx.beginPath(); hx.moveTo(0, hy + 1);
@@ -264,12 +266,20 @@
       if (a > 0.02) {
         const rg = hx.createRadialGradient(x, y, 0, x, y, r * 6); rg.addColorStop(0, rgba(col, 0.85 * a)); rg.addColorStop(0.2, rgba(col, 0.4 * a)); rg.addColorStop(0.5, rgba(col, 0.1 * a)); rg.addColorStop(1, rgba(col, 0));
         hx.fillStyle = rg; hx.fillRect(x - r * 6, y - r * 6, r * 12, r * 12);
-        hx.fillStyle = rgba('#ffffff', Math.min(1, a * 1.1)); hx.beginPath(); hx.arc(x, y, r * 0.42, 0, 7); hx.fill();
+        hx.fillStyle = rgba('#ffffff', Math.min(1, a * 1.1)); hx.beginPath(); hx.arc(x, y, Math.max(1.8, r * 0.42), 0, 7); hx.fill();
         // reflection
         const len = (h - hy) * clamp(0.18 + 0.5 / (s.d + 0.5), 0.12, 0.6), rf = hx.createLinearGradient(0, hy, 0, hy + len);
         rf.addColorStop(0, rgba(col, 0.34 * a)); rf.addColorStop(1, rgba(col, 0)); hx.fillStyle = rf;
         for (let k = 0; k < 7; k++) { const yy = hy + 1 + k * len / 7, jit = REDUCED ? 0 : Math.sin(S.T * 3 + k * 1.7 + l.offset) * 1.4; hx.fillRect(x - r * (0.5 - k * 0.04) + jit, yy, r * (1 - k * 0.08), len / 8); }
       } else { hx.fillStyle = 'rgba(40,60,80,0.35)'; hx.fillRect(x - 0.5, y - 0.5, 1.5, 1.5); }
+    }
+    // own bow in the foreground (only when looking roughly ahead, not through the binoculars)
+    const bd = N.angDiff(S.heading, az);
+    if (!S.binos && Math.abs(bd) < F / 2 + 40) {
+      const bxp = (bd / F + 0.5) * w, bob = REDUCED ? 0 : Math.sin(S.T * 0.9) * 3 + Math.sin(S.T * 2.3) * 1, top = h - (h - hy) * 0.5 + bob, bw = Math.min(w * 0.42, 300);
+      hx.fillStyle = '#000205'; hx.beginPath(); hx.moveTo(bxp - bw, h + 2); hx.quadraticCurveTo(bxp - bw * 0.35, top + 18, bxp, top); hx.quadraticCurveTo(bxp + bw * 0.35, top + 18, bxp + bw, h + 2); hx.closePath(); hx.fill();
+      hx.strokeStyle = 'rgba(90,130,160,.22)'; hx.lineWidth = 1.2; hx.beginPath(); hx.moveTo(bxp - bw, h + 2); hx.quadraticCurveTo(bxp - bw * 0.35, top + 18, bxp, top); hx.quadraticCurveTo(bxp + bw * 0.35, top + 18, bxp + bw, h + 2); hx.stroke();
+      hx.fillStyle = '#000205'; hx.fillRect(bxp - 1, top - 16, 2, 17); // jackstaff
     }
     // selection bracket
     if (S.sel) {
@@ -295,6 +305,11 @@
     const hxp = ((N.angDiff(S.heading, az)) / F + 0.5) * w; // bow marker
     if (hxp > 0 && hxp < w) { hx.fillStyle = '#6fd0ff'; hx.fillRect(hxp - 1, 20, 2, 5); }
     hx.fillStyle = '#ffd98a'; hx.font = '11px ui-monospace, Consolas, monospace'; hx.textAlign = 'left'; hx.fillText('LOOKING ' + brg(az), 6, 36);
+    // lookout cues: how many lights are above the horizon off each edge of the view (no identities, just "there's more that way")
+    let nl = 0, nr = 0; for (const v of vis) { const dd = N.angDiff(v.s.b, az); if (Math.abs(dd) > F / 2) { if (dd < 0) nl++; else nr++; } }
+    hx.font = '10px ui-monospace, Consolas, monospace'; hx.fillStyle = 'rgba(159,192,214,.8)';
+    if (nl) { hx.textAlign = 'left'; hx.fillText('\u25c2 ' + nl + ' light' + (nl > 1 ? 's' : ''), 6, hy - 8 - (S.binos ? 40 : 0)); }
+    if (nr) { hx.textAlign = 'right'; hx.fillText(nr + ' light' + (nr > 1 ? 's' : '') + ' \u25b8', w - 6, hy - 8 - (S.binos ? 40 : 0)); }
   }
   function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a.toFixed(3) + ')'; }
 
