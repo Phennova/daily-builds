@@ -26,6 +26,7 @@ screenshot.
 | 16 | 2026-11-29 | [Last Tensor](builds/2026-11-29-last-tensor/) | Tool (GGUF model-file x-ray, chat-template renderer, clean rebuild) | [Open](https://phennova.github.io/daily-builds/builds/2026-11-29-last-tensor/) |
 | 17 | 2026-12-04 | [27 for 1](builds/2026-12-04-27-for-1/) | Game (bet on the next letter; your bets drive a real arithmetic coder vs PPM and gzip) | [Play](https://phennova.github.io/daily-builds/builds/2026-12-04-27-for-1/) |
 | 18 | 2026-12-05 | [Rattlers](builds/2026-12-05-rattlers/) | Game (photoelastic force-chain puzzle: read real simulated stress fringes, pull the discs that carry no load) | [Play](https://phennova.github.io/daily-builds/builds/2026-12-05-rattlers/) |
+| 19 | 2026-12-07 | [Light List](builds/2026-12-07-light-list/) | Game (night pilotage with GPS jammed: read real light characteristics, take bearings, plot fixes; spoofed GPS and a wreckers' false light) | [Play](https://phennova.github.io/daily-builds/builds/2026-12-07-light-list/) |
 
 ## Rules of the house
 - Nothing basic: each build needs a distinctive idea, not a clone with a coat of paint.
