@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#02050a">
+<title>Light List - night pilotage with the GPS jammed</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="hwrap">
+    <canvas id="horizon"></canvas>
+    <div id="hbtns">
+      <button id="bBinos" aria-pressed="false">7&times;50</button>
+      <button id="bHelp" aria-label="Help">?</button>
+      <button id="bMute" aria-label="Mute" aria-pressed="false">SND</button>
+    </div>
+    <div id="nightTag"></div>
+  </div>
+  <div id="strip">
+    <div id="readout"><span id="brg">---&deg;</span><span id="brgNote">no light selected</span></div>
+    <canvas id="trace"></canvas>
+    <button id="bSw">0.0 s<small>stopwatch</small></button>
+  </div>
+  <div id="cwrap">
+    <canvas id="chart"></canvas>
+    <div id="tip" hidden></div>
+  </div>
+  <div id="msg">&nbsp;</div>
+  <div id="tools">
+    <button id="bFix">FIX</button>
+    <button id="bClr">CLEAR</button>
+    <button id="bStream" aria-pressed="false">STREAM</button>
+    <button id="bGps">GPS</button>
+    <button id="bGo" class="primary">MAKE WAY</button>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="card">
+      <h1>LIGHT LIST</h1>
+      <p class="sub">Night pilotage with the GPS jammed.</p>
+      <p>The plotter says <b class="red">NO FIX</b>. All you have is a dark horizon full of blinking lights, a hand-bearing compass, a stopwatch and a chart that labels every light the way the Admiralty List of Lights does: <code>Fl(3)W.15s</code>, <code>Q(6)+LFl.15s</code>, <code>Oc.WRG.6s</code>.</p>
+      <ol>
+        <li><b>Look.</b> Drag the horizon to look around. Tap a light: you get its bearing and a live on/off trace.</li>
+        <li><b>Identify.</b> Count the flashes, time the period, then tap that light on the chart and plot the line of position.</li>
+        <li><b>Fix.</b> Two lines cross at your position. Three show a cocked hat: if it is big, someone is lying.</li>
+        <li><b>Pass.</b> Drag a leg from your marker on the chart, then MAKE WAY. A tide you cannot see sets you off your track: re-fix after every leg.</li>
+      </ol>
+      <div id="nightList"></div>
+      <p class="fine">Touch or mouse. Keys: arrows look round, B binoculars, F fix, Enter make way. Sound is generated in your browser.</p>
+    </div>
+  </div>
+
+  <div id="brief" class="overlay" hidden>
+    <div class="card">
+      <h2 id="bTitle"></h2>
+      <p id="bText"></p>
+      <ul id="bTips"></ul>
+      <button id="bStart" class="primary">TAKE THE WATCH</button>
+    </div>
+  </div>
+
+  <div id="debrief" hidden>
+    <div class="card">
+      <h2 id="dTitle"></h2>
+      <div id="dStars"></div>
+      <p id="dText"></p>
+      <ul id="dStats"></ul>
+      <div class="row">
+        <button id="dRetry">RETRY</button>
+        <button id="dNext" class="primary">NEXT NIGHT</button>
+        <button id="dMenu">NIGHTS</button>
+      </div>
+    </div>
+  </div>
+  <pre id="selftest" hidden></pre>
+</div>
+<script src="lights.js"></script>
+<script src="nav.js"></script>
+<script src="world.js"></script>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

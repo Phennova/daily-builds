@@ -115,7 +115,7 @@
         'has been showing a white light on the cliffs above the Mawes, the old wreckers\' trick: a lantern that looks like ' +
         'the harbour light. Get into Mawgan. Every light you see must match its charted twin: rhythm, period, colour for ' +
         'your sector, and a bearing that agrees with the others.',
-      tips: ['Mawgan Dir shows white ONLY on its approach line; off the line it is red or green.', 'Time the full period: 5 s is not 4 s.', 'A third bearing that blows the cocked hat apart means one light is lying.'],
+      tips: ['Mawgan Dir shows white ONLY on its approach line; off the line it is red or green.', 'Time the full period: 5 s is not 4 s.', 'A third bearing that blows the cocked hat apart means one light is lying.', 'At first only one honest light is in view (the headland hides Hallin). Make a short leg north-east and more will appear.'],
       start: { x: -1.8, y: -3.6 }, belief: { x: -1.1, y: -3.1 }, heading: 5,
       stream: { set: 80, drift: 0.8 }, charted: { set: 75, drift: 0.7, x: 1.5, y: -2.0 }, gps: 'jammed', legPar: 6,
       harbour: { x: 1.0, y: 4.05, r: 0.22, name: 'Mawgan' },
