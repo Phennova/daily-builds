@@ -106,6 +106,18 @@
   // dead-reckoning end point (what the navigator believes without knowing the stream)
   function dr(start, course, distance) { return move(start, course, distance); }
 
+  // course to steer to make good track `track` at `speed` through a stream; returns {heading, smg} or null
+  function cts(track, speed, stream) {
+    if (!stream || !stream.drift) return { heading: norm360(track), smg: speed };
+    const rel = (stream.set - track) * D2R;
+    const s = stream.drift * Math.sin(rel) / speed;
+    if (Math.abs(s) >= 1) return null;
+    const a = Math.asin(s);
+    const smg = speed * Math.cos(a) + stream.drift * Math.cos(rel);
+    if (smg <= 0.05) return null;
+    return { heading: norm360(track - a / D2R), smg };
+  }
+
   // seeded PRNG + gaussian, for bearing noise
   function rng(seed) {
     let s = (Math.imul((seed >>> 0) ^ 0x9e3779b9, 2654435761) >>> 0) || 1;
@@ -116,7 +128,7 @@
   function gauss(r) { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
 
   const api = { bearing, dist, move, angDiff, norm360, lop, fix, intersect, cockedHat, offLine, pointInPoly,
-    hazardDist, nearestHazard, runLeg, dr, rng, gauss, D2R };
+    hazardDist, nearestHazard, runLeg, dr, cts, rng, gauss, D2R };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Nav = api;
 })(typeof self !== 'undefined' ? self : this);

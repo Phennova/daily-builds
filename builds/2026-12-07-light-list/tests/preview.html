@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>levels preview</title>
+<body style="margin:0;background:#222">
+<canvas id="c" width="1500" height="800"></canvas>
+<script src="../nav.js"></script><script src="../lights.js"></script><script src="../levels.js"></script>
+<script>
+// dev preview: all five charts with hazards, lights, start/belief, harbour, sectors (not shipped UI)
+const c = document.getElementById('c'), g = c.getContext('2d');
+Levels.NIGHTS.forEach((n, i) => {
+  const ox = (i % 3) * 500, oy = Math.floor(i / 3) * 400, S = 38;
+  const X = x => ox + 250 + x * S, Y = y => oy + 200 - y * S;
+  g.fillStyle = '#e8eef2'; g.fillRect(ox + 2, oy + 2, 496, 396);
+  const poly = (p, f, s) => { g.beginPath(); p.forEach((q, k) => k ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1]))); g.closePath(); if (f) { g.fillStyle = f; g.fill(); } if (s) { g.strokeStyle = s; g.stroke(); } };
+  n.land.forEach(p => poly(p, '#e0c890', '#806020'));
+  n.hazards.forEach(h => { if (h.poly) poly(h.poly, '#7fb27f', '#2a6a2a'); else { g.beginPath(); g.arc(X(h.x), Y(h.y), h.r * S, 0, 7); g.fillStyle = '#7fb27f'; g.fill(); } });
+  n.lights.forEach(l => {
+    if (l.sectors) l.sectors.forEach(s => { // sector edges drawn from the light seaward (reciprocal of bearing)
+      [s.from, s.to].forEach(b => { const r = (b + 180) * Math.PI / 180; g.strokeStyle = s.col === 'R' ? 'red' : s.col === 'G' ? 'green' : '#999'; g.beginPath(); g.moveTo(X(l.x), Y(l.y)); g.lineTo(X(l.x + 6 * Math.sin(r)), Y(l.y + 6 * Math.cos(r))); g.stroke(); });
+    });
+    g.fillStyle = l.kind === 'false' ? 'red' : '#c0f'; g.beginPath(); g.arc(X(l.x), Y(l.y), 4, 0, 7); g.fill();
+    g.fillStyle = '#000'; g.font = '10px sans-serif'; g.fillText(l.name + ' ' + l.ch, X(l.x) + 5, Y(l.y) - 4);
+  });
+  g.strokeStyle = 'blue'; g.beginPath(); g.arc(X(n.harbour.x), Y(n.harbour.y), n.harbour.r * S, 0, 7); g.stroke();
+  g.fillStyle = 'black'; g.fillRect(X(n.start.x) - 3, Y(n.start.y) - 3, 6, 6);
+  g.strokeStyle = 'orange'; g.strokeRect(X(n.belief.x) - 4, Y(n.belief.y) - 4, 8, 8);
+  g.fillStyle = '#000'; g.font = 'bold 14px sans-serif'; g.fillText(n.id + ' ' + n.name, ox + 10, oy + 390);
+});
+</script>
