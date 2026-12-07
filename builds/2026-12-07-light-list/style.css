@@ -58,6 +58,6 @@ ol, ul { padding-left: 20px; margin: 8px 0; }
 @media (min-aspect-ratio: 6/5) and (min-width: 760px) {
   #app { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto;
     grid-template-areas: "horizon chart" "strip msg" "strip tools"; }
-  #strip { height: auto; min-height: 70px; }
+  #strip { height: 74px; align-self: start; }
   #debrief { grid-row: 1 / 4; }
 }

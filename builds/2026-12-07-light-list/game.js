@@ -572,7 +572,7 @@
     G.fix(); const lastSeen = seen[seen.length - 1]; G.look(lastSeen); S.az = N.bearing(S.truth, lastSeen) - 14;
     const r = S.night.route[1]; G.planTo(r[0], r[1]); msg('Demo: two lines plotted, fix taken, leg planned.');
   }
-  if (Q.has('debug')) setTimeout(() => { console.log('VIS', JSON.stringify(vis.map(v => [v.light.id, Math.round(v.x), Math.round(v.y), +v.r.toFixed(1), +v.light.inten.toFixed(2), v.s.d.toFixed(1)])) + ' az=' + S.az.toFixed(0)); }, 1500);
+  if (Q.has('debug')) setTimeout(() => { console.log('RECTS', ['hwrap','strip','cwrap','msg','tools','debrief'].map(i => { const r = $(i).getBoundingClientRect(); return i + ':' + [r.left, r.top, r.width, r.height].map(Math.round).join(','); }).join(' '), innerWidth + 'x' + innerHeight); console.log('VIS', JSON.stringify(vis.map(v => [v.light.id, Math.round(v.x), Math.round(v.y), +v.r.toFixed(1), +v.light.inten.toFixed(2), v.s.d.toFixed(1)])) + ' az=' + S.az.toFixed(0)); }, 1500);
   window.__LL = { S, G, selftest };
   requestAnimationFrame(frame);
 })();
