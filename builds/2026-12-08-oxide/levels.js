@@ -160,7 +160,7 @@
     })();
 
     // global dust factor per disk (tuned with tests/bots.js)
-    const DUST = { 1: 0.5, 2: 0.5, 3: 0.65, 4: 0.35, 5: 0.6 };
+    const DUST = { 1: 0.5, 2: 0.5, 3: 0.65, 4: 0.18, 5: 0.6 };
     L.forEach(function (lv) {
       lv.tracks.forEach(function (t) {
         (t.defects.spots || []).forEach(function (sp) { sp.s *= DUST[lv.id]; if (sp.grow) sp.grow *= 1; });
