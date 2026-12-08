@@ -18,7 +18,7 @@ function weakLooking(S, n) {   // many columns where reads disagree wildly in th
 function solver(L, seed, log) {
   const S = new Session(L, seed);
   const target = L.par;
-  for (let round = 0; round < 30; round++) {
+  for (let round = 0; round < 16; round++) {
     for (let t = 0; t < S.nTracks; t++) {
       const n = round === 0 ? Math.max(2, Math.floor(target / S.nTracks)) : 1;
       for (let i = 0; i < n; i++) S.read(t);
@@ -34,6 +34,22 @@ function solver(L, seed, log) {
         for (let i = 0; i < st.rows.length; i++) S.autoAlign(n, i);
         let c = S.consensus(n);
         if (c.nrows >= 2 && c.dec.ok) { S.commitConsensus(n); continue; }
+        // exclude the worst-looking reads, one at a time, while the checksum is unhappy
+        if (c.nrows >= 3 && !c.dec.ok) {
+          const order = st.rows.map(function (r, i) {
+            const row = S.rowNibs(n, i); let d = 0;
+            for (let k = 0; k < 343; k++) if (c.nibs[k] >= 0 && row[k] !== c.nibs[k]) d++;
+            return { i: i, d: d };
+          }).sort(function (a, b) { return b.d - a.d; });
+          const off = [];
+          for (let q = 0; q < order.length - 2 && !c.dec.ok; q++) {
+            S.toggleRow(n, order[q].i); off.push(order[q].i);
+            c = S.consensus(n);
+          }
+          if (c.dec.ok) { S.commitConsensus(n); continue; }
+          off.forEach(function (i) { S.toggleRow(n, i); });
+          c = S.consensus(n);
+        }
         // checksum delta with all nibbles present: find the onset
         if (c.nrows >= 2 && c.dec.delta && c.dec.invalid.length === 0) {
           for (let k = 86; k < 342; k++) {
@@ -60,7 +76,7 @@ function naive(L, seed) {
 }
 
 let bad = 0;
-LV.forEach(function (L) {
+LV.filter(function (L) { return !process.argv[3] || process.argv[3].split(",").indexOf(String(L.id)) >= 0; }).forEach(function (L) {
   let sv = { stars: [0, 0, 0, 0], reads: 0, corrupt: 0, lost: 0 }, nv = { corrupt: 0, lost: 0, ok: 0, boot: 0 };
   for (let sd = 1; sd <= SEEDS; sd++) {
     const g = solver(L, L.seed * 100 + sd).grade();
@@ -72,4 +88,5 @@ LV.forEach(function (L) {
     'corrupt', sv.corrupt, 'lost', sv.lost, '| naive avg corrupt', (nv.corrupt / SEEDS).toFixed(1), 'lost', (nv.lost / SEEDS).toFixed(1), 'boot ok', nv.boot);
   if (sv.corrupt || sv.stars[0] > 0) bad++;
 });
+if (process.env.VERBOSE) { LV.filter(L => String(L.id) === process.argv[3]).forEach(L => { for (let sd = 1; sd <= 3; sd++) { const S = solver(L, L.seed * 100 + sd); const u = []; for (let n = 0; n < S.nSectors; n++) if (!S.sec[n].commit) { const t = D.encodeData(L.truth[n]); const c = S.consensus(n); let w = 0; for (let k = 0; k < 343; k++) if (c.nibs[k] !== t[k]) w++; u.push(n + '(rows ' + S.sec[n].rows.length + ' wrong ' + w + ' delta ' + c.dec.delta + ')'); } console.log('seed', sd, 'uncommitted', u.join(' ')); } }); }
 process.exit(bad ? 1 : 0);

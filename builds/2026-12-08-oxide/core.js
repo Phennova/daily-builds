@@ -82,36 +82,66 @@
   Session.prototype.realignRow = function (n, i, pos, op) { this.sec[n].rows[i].edits.push({ pos: pos, op: op }); };
   Session.prototype.undoAlign = function (n, i) { this.sec[n].rows[i].edits.pop(); };
 
+  // banded Needleman-Wunsch of a read against a reference read; returns realign ops (applied in order) that fix slips
+  function alignOps(row, ref) {
+    const B = 10, GAP = 3, W = 2 * B + 1, INF = 1e9;
+    const cost = new Float32Array((NIBS + 1) * W).fill(INF);
+    const back = new Uint8Array((NIBS + 1) * W);     // 1 diag, 2 row-extra (delete), 3 ref-extra (insert gap)
+    function ix(i, j) { return i * W + (j - i + B); }
+    cost[ix(0, 0)] = 0;
+    for (let i = 0; i <= NIBS; i++) {
+      for (let j = Math.max(0, i - B); j <= Math.min(NIBS, i + B); j++) {
+        if (i === 0 && j === 0) continue;
+        let best = INF, bb = 0;
+        if (i > 0 && j > 0 && Math.abs((i - 1) - (j - 1)) <= B) {
+          const c = cost[ix(i - 1, j - 1)] + ((row[i - 1] < 0 || ref[j - 1] < 0 || row[i - 1] === ref[j - 1]) ? 0 : 1);
+          if (c < best) { best = c; bb = 1; }
+        }
+        if (i > 0 && Math.abs((i - 1) - j) <= B) { const c = cost[ix(i - 1, j)] + GAP; if (c < best) { best = c; bb = 2; } }
+        if (j > 0 && Math.abs(i - (j - 1)) <= B) { const c = cost[ix(i, j - 1)] + GAP; if (c < best) { best = c; bb = 3; } }
+        cost[ix(i, j)] = best; back[ix(i, j)] = bb;
+      }
+    }
+    // end anywhere on the last row/column band edge: choose cheapest of (NIBS, j) so tail gaps are free-ish
+    let bi = NIBS, bj = NIBS, bc = cost[ix(NIBS, NIBS)];
+    for (let d = 1; d <= B; d++) {
+      if (NIBS - d >= 0) { const c = cost[ix(NIBS, NIBS - d)] + 0.5 * d; if (c < bc) { bc = c; bi = NIBS; bj = NIBS - d; } }
+      { const c = cost[ix(NIBS - d, NIBS)] + 0.5 * d; if (c < bc) { bc = c; bi = NIBS - d; bj = NIBS; } }
+    }
+    const steps = [];
+    let i = bi, j = bj;
+    while (i > 0 || j > 0) { const bb = back[ix(i, j)]; steps.push(bb); if (bb === 1) { i--; j--; } else if (bb === 2) i--; else j--; if (!bb) break; }
+    steps.reverse();
+    const ops = []; let pos = 0;
+    steps.forEach(function (st) {
+      if (st === 1) pos++;
+      else if (st === 2) ops.push({ pos: pos, op: 'del' });
+      else if (st === 3) { ops.push({ pos: pos, op: 'ins' }); pos++; }
+    });
+    return ops;
+  }
+
   // Try to repair a slipped read against the other included reads. Returns number of edits made.
   Session.prototype.autoAlign = function (n, i) {
     const st = this.sec[n];
     const others = [];
     for (let j = 0; j < st.rows.length; j++) if (j !== i && st.rows[j].incl) others.push(this.rowNibs(n, j));
     if (others.length < 2) return 0;
-    // reference: the medoid of the other reads (the one that agrees most with the rest), not a vote that slips pollute
-    let ref = others[0], bestSum = -1;
-    others.forEach(function (a) {
-      let sum = 0;
-      others.forEach(function (b) { if (a === b) return; for (let k = 0; k < NIBS; k++) if (a[k] === b[k]) sum++; });
-      if (sum > bestSum) { bestSum = sum; ref = a; }
-    });
-    function agree(row) { let a = 0; for (let k = 0; k < NIBS; k++) if (row[k] === ref[k]) a++; return a; }
-    let made = 0;
-    for (let round = 0; round < 6; round++) {
-      const row = this.rowNibs(n, i);
-      const base = agree(row);
-      const sp = Disk.slipPoint(row, ref);
-      if (sp < 0) break;
-      let best = null, bestA = base;
-      for (let p = Math.max(0, sp - 3); p <= Math.min(NIBS - 1, sp + 3); p++) {
-        ['ins', 'del'].forEach(function (op) {
-          const a = agree(Disk.realign(row, p, op));
-          if (a > bestA + 6) { bestA = a; best = { pos: p, op: op }; }
-        });
-      }
-      if (!best) break;
-      this.realignRow(n, i, best.pos, best.op); made++;
-    }
+    // reference: column-wise vote of the other reads (columns where they only half agree stay unknown)
+    const vv = Disk.vote(others);
+    const ref = Int16Array.from(vv.value);
+    for (let k = 0; k < NIBS; k++) if (vv.voters[k] >= 2 && vv.support[k] * 2 <= vv.voters[k]) ref[k] = -1;
+    const row = this.rowNibs(n, i);
+    const ops = alignOps(row, ref);
+    if (!ops.length) return 0;
+    // accept only if it really makes the read look like the others
+    let cand = row;
+    ops.forEach(function (o) { cand = Disk.realign(cand, o.pos, o.op); });
+    let before = 0, after = 0;
+    for (let k = 0; k < NIBS; k++) { if (row[k] === ref[k]) before++; if (cand[k] === ref[k]) after++; }
+    if (after - before < 8) return 0;
+    const made = ops.length;
+    for (let z = 0; z < ops.length; z++) this.realignRow(n, i, ops[z].pos, ops[z].op);
     return made;
   };
 
