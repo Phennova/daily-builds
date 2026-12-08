@@ -93,6 +93,11 @@ you thought of but did not build.
 - port-contention | game | hyper-threading side channel (Intel HT flaw disclosure, HN 2026-12-07): leak a key from the sibling thread by timing execution-port contention; could merge with cache-whisper | security education, signal stats | 4/3/3 on 2026-12-07
 - window-cipher | game | crack a cryptogram posted in a shop window (dogatekin, HN 2026-12-07) with frequency analysis and cribs | classical cryptanalysis | 2/3/5 on 2026-12-07
 - (small-d topical again: "NSA weighing restrictions on AI-powered cryptography work", Reuters via HN 2026-12-07)
+- u8-wrap | game | IPv6 parser differential: craft extension-header chains so the firewall (conntrack) and the host stack read different ports; ends with the 21-year-old u8 offset wrap past 255 bytes (CVE-2026-139281, ANSSI/Orca, HN 2026-12-07); earlier levels tiny/overlapping fragments (Ptacek-Newsham insertion/evasion) | dual byte-cursor parsers, security education | 4/3/4 on 2026-12-08 (close to local-only; space it)
+- fibre-ear | game | dystopian dark-fibre DAS: a city telecom fibre as 20,000 vibration sensors; read the distance x time waterfall (rats, footsteps, trams, a marching band), then the city asks you to follow one person (Nature urban DAS papers, HN 2026-12-08) | strain waterfall sim, tracking | 4/4/4 on 2026-12-08 (waterfall cluster like blade-rate; space it)
+- port-steal | game | SO_REUSEPORT cached-socket check skip lets an unprivileged user hijack a 0.0.0.0 TCP listener (CVE-2026-143532, HN 2026-12-07); socket-table puzzle | kernel bind sim | 3/3/4 on 2026-12-08
+- abc-hunter | toy | hunt abc triples with quality > 1.4 using smooth numbers (Alpöge ABC claim, HN 2026-12-08) | BigInt number theory | 3/2/5 on 2026-12-08
+- composer-512 | toy | Nokia Composer ringtone tracker (zserge "Nokia Composer in 512 bytes", HN 2026-12-08) | WebAudio square wave, RTTTL | 2/3/5 on 2026-12-08
 - (shannon-bet -> being built 2026-12-04 as 27-for-1, with Cover & King's 1978 27-for-1 gambling framing)
 - (blink-survey is topical again: 280-year-orbit dwarf planet candidate, HN 2026-11-12)
 - (reentry-footprint could also cover the Nov 2026 "save Hubble" reboost story: plan a reboost before decay)
