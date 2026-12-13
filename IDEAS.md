@@ -99,6 +99,10 @@ you thought of but did not build.
 - port-steal | game | SO_REUSEPORT cached-socket check skip lets an unprivileged user hijack a 0.0.0.0 TCP listener (CVE-2026-143532, HN 2026-12-07); socket-table puzzle | kernel bind sim | 3/3/4 on 2026-12-08
 - abc-hunter | toy | hunt abc triples with quality > 1.4 using smooth numbers (Alpöge ABC claim, HN 2026-12-08) | BigInt number theory | 3/2/5 on 2026-12-08
 - composer-512 | toy | Nokia Composer ringtone tracker (zserge "Nokia Composer in 512 bytes", HN 2026-12-08) | WebAudio square wave, RTTTL | 2/3/5 on 2026-12-08
+- blot-clone | game | research-integrity image sleuth: find reused, rotated, flipped or contrast-shifted western blot / micrograph panels across a paper's figures with levels, flip, blink and difference tools (Casey Handmer Alzheimer's audit, HN 2026-12-10) | procedural blot rendering, image transforms | 4/3/3 on 2026-12-13 (pairs with seed-42; space it)
+- emfi-scan | game | EM fault injection: move a probe over a die shot (XY grid), sweep pulse delay/power, map glitch outcomes and dump flash from a smart-home controller (vegantransistor Bosch EMFI, HN 2026-12-12); merge with glitch-window | heatmap, security education | 4/4/4 on 2026-12-13
+- line-perch | game | drone perches on live power lines and harvests from B = mu0 I / 2 pi r; catenary sag, wind, phase spacing (Adafruit, HN 2026-12) | flight, EM physics | 3/3/3 on 2026-12-13
+- sae-partition | game | WPA3 SAE / Dragonblood-style timing and cache side channel partitions the password dictionary (MediaTek AP driver advisory, HN 2026-12-12) | security education, stats | 3/3/3 on 2026-12-13 (could merge with cache-whisper)
 - (shannon-bet -> being built 2026-12-04 as 27-for-1, with Cover & King's 1978 27-for-1 gambling framing)
 - (blink-survey is topical again: 280-year-orbit dwarf planet candidate, HN 2026-11-12)
 - (reentry-footprint could also cover the Nov 2026 "save Hubble" reboost story: plan a reboost before decay)
