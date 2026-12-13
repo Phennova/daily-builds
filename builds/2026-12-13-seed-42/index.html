@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15171c">
+<title>SEED 42 - is this data a random number generator?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- title -->
+  <section id="title" class="screen active">
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <div class="title-box">
+      <div class="kicker">Research-integrity desk · volunteer sleuth</div>
+      <h1>SEED&nbsp;42</h1>
+      <p class="pitch">Some "measurements" in published papers are really <code>np.random.seed(42)</code>.
+        Replay NumPy, R, MATLAB and Python generators bit-for-bit, catch the fabricated figures,
+        and do not accuse the innocent jitter.</p>
+      <div class="row center">
+        <button id="btnStart" class="big primary">Open the case files</button>
+        <button id="btnHow" class="big">How it works</button>
+      </div>
+      <p class="fine">All papers, journals and people are fictional. The generators are real.</p>
+    </div>
+  </section>
+
+  <!-- how -->
+  <section id="how" class="screen">
+    <div class="sheet">
+      <h2>How it works</h2>
+      <ol class="how">
+        <li><b>Pick a series.</b> Tap dots in the figure (or a chip / table column). You get its exact printed values, as if extracted from a vector PDF.</li>
+        <li><b>Set the rig.</b> Generator (NumPy, R, MATLAB, Python), seed, and draw type: uniform <code>rand</code>, normal <code>randn</code>, or integer <code>randint</code>. Our replicas reproduce the real libraries bit-exactly.</li>
+        <li><b>Scope.</b> The lag scope correlates the series with the stream at every 32-bit word offset. A spike to <b>r&nbsp;=&nbsp;1.0000</b> plus every printed digit reproduced = a <b>lock</b>. The rig then shows the recipe, e.g. <code>3.58 + 0.25*randn(15)</code>.</li>
+        <li><b>No seed in the paper?</b> Run a <b>seed sweep</b> (costs one compute credit): 1,028 seeds × every generator.</li>
+        <li><b>Curves with a trend</b> hide the noise: turn on <b>detrend per segment</b>.</li>
+        <li><b>Verdict for every series:</b> <span class="v fab">Undisclosed RNG</span> (presented as measured), <span class="v ok">Innocent</span> (plot jitter, disclosed simulation) or <span class="v none">No match</span>. Accusing or clearing needs a lock.</li>
+        <li><b>Scoring:</b> correct +100, missed fabrication −50, <b>false accusation −150</b>, unused credits +20 each.</li>
+      </ol>
+      <p class="fine">Based on a real technique: in December 2026 sleuths showed published scatter plots were seeded NumPy / R / MATLAB output. A hit shows where numbers came from, not intent.</p>
+      <div class="row"><button class="big primary" data-go="cases">To the case files</button><button class="big" data-go="title">Back</button></div>
+    </div>
+  </section>
+
+  <!-- case list -->
+  <section id="cases" class="screen">
+    <header class="bar">
+      <button class="ghost" data-go="title" aria-label="Back to title">‹ Title</button>
+      <div class="bar-title">Case files</div>
+      <button class="ghost mute" aria-label="Mute">♪</button>
+    </header>
+    <div id="caseList" class="case-list"></div>
+  </section>
+
+  <!-- desk -->
+  <section id="desk" class="screen">
+    <header class="bar">
+      <button class="ghost" id="btnBack" aria-label="Back to case files">‹ Cases</button>
+      <div class="bar-title" id="deskTitle"></div>
+      <div class="credits" id="credits"></div>
+      <button class="ghost mute" aria-label="Mute">♪</button>
+    </header>
+    <div id="coach" class="coach" hidden></div>
+    <div class="desk">
+      <div class="col">
+        <article class="paper" id="paper"></article>
+        <div class="panel figure-panel">
+          <div class="fig-tabs" id="figTabs"></div>
+          <div class="fig-wrap">
+            <canvas id="fig"></canvas>
+            <div id="tableWrap" class="table-wrap" hidden></div>
+          </div>
+          <div class="fig-caption" id="figCaption"></div>
+          <div class="chips" id="chips"></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="panel rig">
+          <div class="rig-head"><span class="label">Series</span> <b id="selName"></b> <span id="selInfo" class="muted"></span></div>
+          <div class="values" id="values"></div>
+          <div class="rig-grid">
+            <div class="field"><span class="label">Generator</span><div class="seg" id="segGen"></div></div>
+            <div class="field seed-field"><label class="label" for="seed">Seed</label>
+              <div class="seedrow"><button id="seedDown" aria-label="Seed minus one">−</button><input id="seed" type="number" inputmode="numeric" min="0" step="1" value="42"><button id="seedUp" aria-label="Seed plus one">+</button></div></div>
+            <div class="field"><span class="label">Draw type</span><div class="seg" id="segDist"></div></div>
+            <div class="field" id="boundsField" hidden><span class="label">randint(low, high) · high exclusive</span>
+              <div class="seedrow"><input id="lo" type="number" inputmode="numeric" aria-label="low"><input id="hi" type="number" inputmode="numeric" aria-label="high"></div></div>
+            <label class="field toggle" id="detrendField" hidden><input type="checkbox" id="detrend"> <span>Detrend per segment <span class="muted">(fit a line per protocol segment first)</span></span></label>
+          </div>
+          <div class="row">
+            <button id="btnScope" class="primary grow">Scope ▸</button>
+            <button id="btnSweep" class="grow">Seed sweep</button>
+          </div>
+          <div class="gen-note muted" id="genNote"></div>
+          <div class="scope-box">
+            <canvas id="scope"></canvas>
+            <div class="readout" id="readout">Lag scope idle. Choose a generator and seed, then Scope.</div>
+          </div>
+          <div class="sweep-box" id="sweepBox" hidden>
+            <canvas id="sweep"></canvas>
+            <div class="sweep-list" id="sweepList"></div>
+          </div>
+          <div class="result" id="result" hidden></div>
+        </div>
+        <div class="panel verdicts">
+          <div class="label">Verdicts</div>
+          <div id="verdictList"></div>
+          <button id="btnFile" class="big primary wide" disabled>File report</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- debrief -->
+  <section id="debrief" class="screen">
+    <header class="bar">
+      <button class="ghost" data-go="cases">‹ Cases</button>
+      <div class="bar-title">Debrief</div>
+      <button class="ghost mute" aria-label="Mute">♪</button>
+    </header>
+    <div class="sheet" id="debriefBody"></div>
+  </section>
+
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="rng.js"></script>
+<script src="engine.js"></script>
+<script src="cases.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
