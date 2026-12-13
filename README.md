@@ -28,6 +28,7 @@ screenshot.
 | 18 | 2026-12-05 | [Rattlers](builds/2026-12-05-rattlers/) | Game (photoelastic force-chain puzzle: read real simulated stress fringes, pull the discs that carry no load) | [Play](https://phennova.github.io/daily-builds/builds/2026-12-05-rattlers/) |
 | 19 | 2026-12-07 | [Light List](builds/2026-12-07-light-list/) | Game (night pilotage with GPS jammed: read real light characteristics, take bearings, plot fixes; spoofed GPS and a wreckers' false light) | [Play](https://phennova.github.io/daily-builds/builds/2026-12-07-light-list/) |
 | 20 | 2026-12-08 | [Oxide](builds/2026-12-08-oxide/) | Game (rescue dying Apple II floppies: nibble-level majority vote, XOR-checksum repair, bit-slip realign, and copy-protection weak bits you must not fix) | [Play](https://phennova.github.io/daily-builds/builds/2026-12-08-oxide/) |
+| 21 | 2026-12-13 | [Seed 42](builds/2026-12-13-seed-42/) | Game (research-integrity sleuth: prove a paper's "data" is np.random.seed(42) with bit-exact NumPy/R/MATLAB/Python replicas, then judge fraud vs innocent jitter) | [Play](https://phennova.github.io/daily-builds/builds/2026-12-13-seed-42/) |
 
 ## Rules of the house
 - Nothing basic: each build needs a distinctive idea, not a clone with a coat of paint.
