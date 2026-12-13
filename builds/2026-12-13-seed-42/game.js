@@ -727,6 +727,74 @@
       '\n\nThe paper presents these values as measurements. Could the authors share the raw data and analysis code?';
   }
 
+  // ---------------- in-page self-test (?selftest): plays every case through the real UI ----------------
+  function selftest() {
+    REDUCED = true;
+    var out = el('pre', '', ''); out.id = 'selftest'; out.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99;background:#000;color:#0f0;font:11px monospace;max-height:50vh;overflow:auto;margin:0';
+    document.body.appendChild(out);
+    var log = [], fails = 0;
+    function say(ok, m) { log.push((ok ? 'ok   ' : 'FAIL ') + m); if (!ok) fails++; out.textContent = log.join('\n'); }
+    function wait(cond, cb, t) { t = t || 0; if (cond() || t > 3000) cb(); else setTimeout(function () { wait(cond, cb, t + 1); }, 10); }
+    var list = CD.CASES.slice(); list.push(CD.nightCase(1), CD.nightCase(3));
+    var ci = 0;
+    function nextCase() {
+      if (ci >= list.length) return finish();
+      var c = list[ci++]; openCase(c);
+      var ser = allSeries(c), si = 0;
+      function nextSeries() {
+        if (si >= ser.length) {
+          say(!$('btnFile').disabled, c.code + ': file button enabled');
+          fileReport();
+          var g = $('debriefBody').querySelector('.grade-big').textContent;
+          say(g === 'A', c.code + ': grade ' + g + ' with all-correct verdicts');
+          say(!!$('pp') === ser.some(function (x) { return x.s.truth.v === 'fab'; }), c.code + ': PubPeer comment ' + (!!$('pp')));
+          return setTimeout(nextCase, 0);
+        }
+        var x = ser[si++], t = x.s.truth;
+        selectSeries(x.s.key, true);
+        if (t.v === 'none') {
+          // a wrong guess must not lock
+          S.rig.gen = 'numpy'; S.rig.seed = 42; S.rig.dist = 'n'; renderRig(); runScope();
+          return wait(function () { return !S.busy; }, function () {
+            say(!S.locks[x.s.key], c.code + ' ' + x.s.label + ': real data does not lock (best r ' + (S.lastMiss || S.res[x.s.key] || { best: { r: 0 } }).best.r.toFixed(3) + ')');
+            S.verdicts[x.s.key] = 'none'; renderVerdicts(); nextSeries();
+          });
+        }
+        S.rig.gen = t.gen; S.rig.seed = t.seed; S.rig.dist = t.dist;
+        if (t.lo != null) { S.rig.lo = t.lo; S.rig.hi = t.hi; }
+        S.rig.detrend = !!t.segments; renderRig(); runScope();
+        wait(function () { return !S.busy; }, function () {
+          var r = S.res[x.s.key];
+          say(!!S.locks[x.s.key], c.code + ' ' + x.s.label + ': lock ' + (r ? r.rep.hits + '/' + r.rep.n + ' r=' + r.best.r.toFixed(6) : 'none') + (r && r.locked ? ' recipe: ' + recipe(r, x.s).split('\n').pop() : ' busy=' + S.busy + ' key=' + S.key + ' res=' + Object.keys(S.res) + ' rig=' + JSON.stringify(S.rig)));
+          S.verdicts[x.s.key] = t.v; renderVerdicts(); nextSeries();
+        });
+      }
+      nextSeries();
+    }
+    function finish() {
+      // sweep on case 2 control finds seed 1234
+      openCase(CD.CASES[1]); selectSeries('ctrl', true); S.rig.dist = 'n'; renderRig();
+      var t0 = performance.now(); runSweep();
+      wait(function () { return !S.busy; }, function () {
+        var top = S.sweepRes.ctrl || [];
+        say(top.length && top[0].r >= 0.999 && top.some(function (h) { return h.seed === 1234 && h.gen === 'numpy'; }), 'sweep finds numpy 1234 (' + Math.round(performance.now() - t0) + ' ms, top ' + (top[0] ? top[0].gen + ' ' + top[0].seed : '-') + ')');
+        say(S.credits === 1, 'sweep cost 1 credit');
+        // false accusation path: case 4 jitter accused
+        openCase(CD.CASES[3]); selectSeries('jit', true); S.rig.gen = 'numpy'; S.rig.seed = 0; S.rig.dist = 'u'; renderRig(); runScope();
+        wait(function () { return !S.busy; }, function () {
+          S.verdicts.wt = 'none'; S.verdicts.ko = 'none'; S.verdicts.jit = 'fab'; renderVerdicts(); fileReport();
+          var g = $('debriefBody').querySelector('.grade-big').textContent;
+          say((g === 'C' || g === 'D') && /false accusation/.test($('debriefBody').textContent), 'false accusation caps grade at C (got ' + g + ')');
+          say(document.documentElement.scrollWidth <= window.innerWidth + 1, 'no horizontal overflow at ' + window.innerWidth + 'px');
+          localStorage.removeItem(SAVE_KEY);
+          say(true, 'DONE ' + (fails ? fails + ' FAILED' : 'ALL PASSED'));
+          document.title = 'SELFTEST ' + (fails ? 'FAIL' : 'PASS');
+        });
+      }, -3000);
+    }
+    nextCase();
+  }
+
   // ---------------- boot ----------------
   var q = new URLSearchParams(location.search);
   if (q.has('demo')) {
@@ -743,6 +811,8 @@
       if (s0.truth.segments) { S.rig.detrend = true; $('detrend').checked = true; }
       renderRig(); runScope();
     }
+  } else if (q.has('selftest')) {
+    selftest();
   } else if (q.has('case')) {
     var ci = parseInt(q.get('case'), 10) || 1;
     openCase(ci > 6 ? CD.nightCase(ci - 6) : CD.CASES[ci - 1]);
