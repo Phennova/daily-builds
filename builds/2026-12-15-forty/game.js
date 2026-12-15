@@ -272,7 +272,7 @@
   const mistakeStars = () => (S.mistakes === 0 ? 3 : S.mistakes === 1 ? 2 : 1);
 
   function startJob(j) {
-    S.job = j; S.mistakes = 0; S.done = false;
+    S.job = j; S.mistakes = 0; S.done = false; S.run = (S.run || 0) + 1;
     $('#jobNum').textContent = 'JOB ' + j; $('#jobName').textContent = NAMES[j]; $('#jobStars').textContent = '';
     $('#work').innerHTML = ''; setMsg(''); clearMonitors(); $('#ddcLog').innerHTML = ''; ddcQ.length = 0; $('#riBox').textContent = ''; $('#riBox').className = 'ri';
     show('game');
@@ -437,7 +437,7 @@
 
   // ---------- job 4: forty teardowns ----------
   function job4() {
-    const J = S.J[4];
+    const J = S.J[4]; J.torn = false;
     brief(`Combinations only reach KSVs near the ones you own. To reach <b>every</b> KSV, you need forty devices whose KSVs
       are independent (mod 2). The junk shop lets you read every KSV for free; a teardown costs the price. Some models
       share one KSV (same scaler firmware), some KSVs are combinations of others. <b>+1</b>/<b>+0</b> shows what a device adds.`,
@@ -491,7 +491,7 @@
     renderShelf();
     J.teardown = async () => {
       if (J.torn || J.rank < 40 || J.spent > J.budget) return;
-      J.torn = true; renderShelf();
+      J.torn = true; renderShelf(); const run = S.run;
       const items = cart.map((id) => J.items[id]);
       setMsg('Desoldering EEPROMs...');
       for (let k = 0; k < items.length; k++) {
@@ -499,6 +499,7 @@
         if (!S.fast) { Snd.crunch(); cards.get(it.id).classList.add('torn'); }
         ddc('r', `EEPROM ${String(k + 1).padStart(2, '0')} ${it.name.slice(0, 18)}: 40 keys`);
         await sleep(reduced ? 10 : 55);
+        if (run !== S.run) return;
       }
       const mc = el('div', 'card'); mc.append(el('h3', '', 'SOLVING  W · Y = U  over Z/2^56'));
       const cv = el('canvas', 'matrix'); cv.width = 40; cv.height = 40; mc.append(cv); w.insertBefore(mc, shelf);
@@ -515,6 +516,7 @@
         }
         if (col % 4 === 0) Snd.tone(300 + col * 22, 0.05, 'triangle', 0.05);
         await sleep(reduced ? 0 : 35);
+        if (run !== S.run) return;
       }
       // proof: mint the test link's TV from the matrix and decrypt
       const tv = probe.tv.ksv, minted = H.mint(rec.W, tv);
@@ -546,7 +548,7 @@
     const grid = el('div', 'mintgrid'); c.append(grid);
     const info = el('div', 'checks'); c.append(info); w.append(c);
     const t = new Array(40).fill(0); const cells = [];
-    J.revokedMine = [];
+    J.revokedMine = []; J.busy = false;
     for (let i = 0; i < 40; i++) { const b = btn(String(i), '', () => { Snd.init(); t[i] ^= 1; paint(); Snd.key(H.weight(t)); }); b.setAttribute('aria-label', 'bit ' + i); grid.append(b); cells.push(b); }
     function paint() {
       cells.forEach((b, i) => b.classList.toggle('on', !!t[i]));
@@ -565,7 +567,7 @@
       if (S.done || J.busy) return;
       if (H.weight(t) !== 20) return mistake(`A legal KSV has exactly twenty 1s (you have ${H.weight(t)}).`);
       if (J.revokedMine.some((r) => H.sameKsv(r, t))) return mistake('That KSV is on the new SRM. Mint a different one.');
-      J.busy = true;
+      J.busy = true; const run = S.run;
       const mine = t.slice(), keys = H.mint(rec.W, mine);
       ddc('n', `minted 40 keys for ${H.ksvHex(mine)}`);
       for (let i = 0; i < mons.length; i++) {
@@ -573,6 +575,7 @@
         handshake({ an: J.ans[i], aksv: src.ksv, bksv: mine, kmTrue: H.km(src.source, mine), kmMine: H.km(keys, src.ksv), mon: mons[i] });
         Snd.tone(440 + i * 70, 0.12, 'sine', 0.06);
         await sleep(reduced ? 20 : 160);
+        if (run !== S.run) { J.busy = false; return; }
       }
       J.busy = false;
       const all = mons.every((m) => m.clear);
@@ -627,27 +630,29 @@
     S.fast = true; const out = []; const errs = [];
     window.addEventListener('error', (e) => errs.push(String(e.message)));
     const check = (c, m) => out.push((c ? 'PASS ' : 'FAIL ') + m);
+    const fits = (m) => { const sw = document.documentElement.scrollWidth; check(sw <= innerWidth + 1, `${m} fits width ${innerWidth} (scrollWidth ${sw})`);
+      const wide = [...document.querySelectorAll('#game *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1).map((e) => e.className || e.tagName).slice(0, 3); if (wide.length) out.push('  wide: ' + wide.join(', ')); };
     for (let seed = 1; seed <= 3; seed++) {
       newWorld(seed * 7919);
-      startJob(1); let J = S.J[1];
+      startJob(1); let J = S.J[1]; if (seed === 1) fits('job1');
       J.keyBtns[J.player.ksv.indexOf(0)].click(); J.link();
       check(!monitors[0].clear && S.mistakes === 1, `s${seed} job1 wrong sum = snow`);
       J.keyBtns.forEach((b, i) => { if (J.player.ksv[i] !== (J.sel.has(i) ? 1 : 0)) b.click(); });
       J.link(); check(monitors[0].clear && S.done, `s${seed} job1 decrypts`);
-      startJob(2); J = S.J[2];
+      startJob(2); J = S.J[2]; if (seed === 1) fits('job2');
       J.cb.set([1, 0, 0, 0]); J.listen(); check(!monitors[0].clear, `s${seed} job2 wrong combo = snow`);
       J.cb.set(J.solution); J.listen(); check(monitors[0].clear && S.done, `s${seed} job2 eavesdrop`);
-      startJob(3); J = S.J[3];
+      startJob(3); J = S.J[3]; if (seed === 1) fits('job3');
       J.cb.set([1, 0, 0, 0]); J.connect(); check(!S.done && S.mistakes === 1, `s${seed} job3 revoked dump refused`);
       J.cb.set([1, 1, 0, 0]); J.connect(); check(!S.done && S.mistakes === 2, `s${seed} job3 illegal combo refused`);
       J.cb.set(J.solution); J.connect(); check(monitors[0].clear && S.done, `s${seed} job3 forged KSV accepted`);
-      startJob(4); J = S.J[4];
+      startJob(4); J = S.J[4]; if (seed === 1) fits('job4');
       const opt = H.minCostBasis(J.items);
       J.cart.push(...opt.ids); J.cart.push(J.cart[0]); J.cart.pop();
       document.querySelector('.item').click(); document.querySelector('.item').click(); // toggle on/off via UI
       check(J.rank === 40 && J.spent === J.optCost, `s${seed} job4 optimal cart rank 40`);
       await J.teardown(); check(monitors[0].clear && S.done && S.recovered, `s${seed} job4 recovered + test link clear`);
-      startJob(5); J = S.J[5];
+      startJob(5); J = S.J[5]; if (seed === 1) fits('job5');
       await J.mint(); check(!S.done && S.mistakes === 1, `s${seed} job5 empty KSV refused`);
       J.randomize(); await J.mint(); check(monitors.every((m) => m.clear), `s${seed} job5 six screens clear`);
       J.revoke(); check(monitors.every((m) => !m.clear), `s${seed} job5 revoked = snow`);
