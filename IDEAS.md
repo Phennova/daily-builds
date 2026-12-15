@@ -104,6 +104,9 @@ you thought of but did not build.
 - emfi-scan | game | EM fault injection: move a probe over a die shot (XY grid), sweep pulse delay/power, map glitch outcomes and dump flash from a smart-home controller (vegantransistor Bosch EMFI, HN 2026-12-12); merge with glitch-window | heatmap, security education | 4/4/4 on 2026-12-13
 - line-perch | game | drone perches on live power lines and harvests from B = mu0 I / 2 pi r; catenary sag, wind, phase spacing (Adafruit, HN 2026-12) | flight, EM physics | 3/3/3 on 2026-12-13
 - sae-partition | game | WPA3 SAE / Dragonblood-style timing and cache side channel partitions the password dictionary (MediaTek AP driver advisory, HN 2026-12-12) | security education, stats | 3/3/3 on 2026-12-13 (could merge with cache-whisper)
+- unmarked | game | spot unmarked police cars from BLE/WiFi scan fingerprints (body-cam and in-car router OUIs, SSID patterns, persistence across streets) (SOPHIA app, The Drive via HN 2026-12-14) | scan sim, inference | 3/3/4 on 2026-12-15 (close to pattern-of-life; space it)
+- bombe-menu | game | WWII Bletchley: place cribs against Enigma traffic (no letter encrypts to itself), build a Turing-Welchman bombe menu with loops, run a fast bombe, test the stops (cf. Show HN German Enigma walkthrough, 2026-12) | Enigma sim, graph loops | 4/4/3 on 2026-12-15 (military; strong)
+- interleave | game | pick the thread interleaving that breaks a lock-free queue, then a BFS model checker finds the shortest counterexample (cf. Show HN Warpspec TLA+ on GPU, 2026-12) | state-space search | 3/3/4 on 2026-12-15 (Deadlock Empire exists; needs a twist)
 - (shannon-bet -> being built 2026-12-04 as 27-for-1, with Cover & King's 1978 27-for-1 gambling framing)
 - (blink-survey is topical again: 280-year-orbit dwarf planet candidate, HN 2026-11-12)
 - (reentry-footprint could also cover the Nov 2026 "save Hubble" reboost story: plan a reboost before decay)
