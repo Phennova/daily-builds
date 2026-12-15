@@ -267,7 +267,10 @@
     else act.append(btn('Debrief ▶', 'primary big', () => endScreen()));
     const card = el('div', 'card'); card.append(el('div', 'sum', `${starsText(stars)} ${extra || ''}`), act);
     $('#work').prepend(card);
-    if (!S.fast) card.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    if (!S.fast) {
+      const target = innerWidth < 900 ? $('#monitors') : card;
+      target.scrollIntoView({ block: innerWidth < 900 ? 'start' : 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    }
   }
   const mistakeStars = () => (S.mistakes === 0 ? 3 : S.mistakes === 1 ? 2 : 1);
 
@@ -570,6 +573,7 @@
       J.busy = true; const run = S.run;
       const mine = t.slice(), keys = H.mint(rec.W, mine);
       ddc('n', `minted 40 keys for ${H.ksvHex(mine)}`);
+      if (!S.fast && innerWidth < 900) $('#monitors').scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
       for (let i = 0; i < mons.length; i++) {
         const src = J.sources[i];
         handshake({ an: J.ans[i], aksv: src.ksv, bksv: mine, kmTrue: H.km(src.source, mine), kmMine: H.km(keys, src.ksv), mon: mons[i] });
