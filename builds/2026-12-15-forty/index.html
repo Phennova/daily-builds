@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101214">
+<title>FORTY - break HDCP 1.x with forty junk-shop TVs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="title" class="screen active">
+    <canvas id="titleSnow" aria-hidden="true"></canvas>
+    <div class="title-box">
+      <div class="kicker">September 2010 · a garage workbench · a logic analyser on the HDMI DDC wires</div>
+      <h1>FORTY</h1>
+      <p class="pitch">Every HDMI device holds forty secret keys, and every key is a linear function of one master matrix.
+        Add keys up by hand, eavesdrop on a link you never opened, forge a device the revocation list never saw,
+        then tear down forty junk-shop TVs until the master falls out.</p>
+      <div class="row center">
+        <button id="btnStart" class="big primary">Pick up the probe</button>
+        <button id="btnHow" class="big">How HDCP 1.x works</button>
+      </div>
+      <div id="jobPick" class="jobpick"></div>
+      <p class="fine">The key agreement is the real HDCP 1.x arithmetic (Blom's scheme, mod 2<sup>56</sup>).
+        The video cipher is a stand-in. All devices and brands are fictional.</p>
+    </div>
+  </section>
+
+  <section id="how" class="screen">
+    <div class="panel prose">
+      <h2>HDCP 1.x in ninety seconds</h2>
+      <p>Each device has a public <b>KSV</b>: 40 bits with exactly twenty 1s. It also has forty secret 56-bit
+        <b>device keys</b>, burned in at the factory.</p>
+      <p>When a player (source) talks to a TV (sink), they swap KSVs over the DDC wires (I²C address 0x74). Each
+        side adds up <b>its own keys</b> at the positions where <b>the other side's KSV</b> has a 1, mod 2<sup>56</sup>.
+        Both get the same number, <b>Km</b>, without ever sending it. The TV proves it with a short check value
+        <b>Ri'</b>; if Ri matches, video decrypts. Otherwise: snow.</p>
+      <p>The catch: the licensor made every device's keys from <b>one secret 40×40 matrix</b>: sink keys = Sᵀ·KSV.
+        Keys are <b>linear</b> in the KSV. Combine KSVs and you combine keys. Collect enough devices and you can solve
+        for the matrix itself. Crosby, Goldberg, Johnson, Song and Wagner pointed this out in 2001: about forty devices
+        would do it. In September 2010 the master key leaked.</p>
+      <p><b>Controls:</b> everything is tap or click. Five jobs, each with a short briefing. Stars for few mistakes
+        and, in job 4, for spending little.</p>
+      <div class="row center"><button class="big primary" data-go="title">Back</button></div>
+    </div>
+  </section>
+
+  <section id="game" class="screen">
+    <header class="topbar">
+      <button id="btnHome" class="icon" aria-label="Back to title">&#8962;</button>
+      <div class="jobtitle"><span id="jobNum">JOB 1</span> <span id="jobName"></span></div>
+      <div id="jobStars" class="stars" aria-label="stars"></div>
+      <button id="btnMute" class="icon" aria-label="Mute">&#128266;</button>
+    </header>
+    <div class="bench">
+      <div class="left">
+        <div id="monitors" class="monitors"></div>
+        <div class="ddc">
+          <div class="ddc-head"><span>DDC / I²C 0x74</span><span id="riBox" class="ri"></span></div>
+          <div id="ddcLog" class="ddc-log" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="right">
+        <div id="brief" class="brief"></div>
+        <div id="work" class="work"></div>
+        <div id="msg" class="msg" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="screen">
+    <div class="panel prose">
+      <h2>Debrief</h2>
+      <div id="endStars" class="endstars"></div>
+      <p>You just re-ran the conspiracy attack on HDCP 1.x. The keys of forty devices whose KSVs span the key space
+        determine everyone's keys, because the scheme is linear. Revocation can't help: the licensor revokes a KSV,
+        you mint another in a millisecond.</p>
+      <p>The honest twist: the matrix you recovered is <b>not</b> the licensor's matrix. KSVs always have weight 20,
+        so they only span part of the space, and many matrices agree on all of it. Yours matches the real one on every
+        legal KSV. That is all a forger needs.</p>
+      <p>History: the 2001 paper predicted this; in 2010 an HDCP master key was posted online and Intel confirmed it;
+        in 2011 researchers rebuilt it from the keys of 41 cheap monitors. HDCP 2.x switched to RSA certificates
+        so one leak no longer breaks everything. Then, in December 2026, a firmware scan of 303 monitor models found
+        receiver private keys shared across many models. Revoking a shared key would black out every owner's screen,
+        so the revocation list stays empty. Same dilemma, new decade.</p>
+      <div class="row center">
+        <button id="btnAgain" class="big primary">New world (new master)</button>
+        <button class="big" data-go="title">Title</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="selftest" hidden></div>
+</div>
+<script src="hdcp.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
