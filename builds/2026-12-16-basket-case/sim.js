@@ -30,7 +30,7 @@
       dia: 0.055, md: 22, cda: 0.30, reel: true, rmax: 1.7, rout: 3.5, aReel: 6, lmin: 8,
       range: [1.2, 4.5], lights: true },
     bda: { name: 'KC-135 boom drogue adapter', shape: 'kc135', anchor: [0, -6.2, 13.5], L: 2.9, segs: 6, lam: 4.0,
-      dia: 0.07, md: 40, cda: 0.42, reel: false, hard: true, lights: false, bend: [0.45, 0.93] }
+      dia: 0.07, md: 40, cda: 0.42, reel: false, hard: true, lights: false, bend: [0.40, 0.95] }
   };
 
   const LEGS = [
@@ -40,7 +40,7 @@
     { id: 'buddy', name: 'Buddy Store', where: 'Off Bermuda, 18,000 ft', tanker: 'buddy', turb: 0.55, sky: 'day',
       V: 140, rho: 0.69, goal: 1000, flow: 2000, limit: 240, turn: 0,
       brief: 'Another Super Hornet with a buddy pod. Shorter hose, lighter basket, a little chop. The basket moves more: fly the tanker, not the basket.' },
-    { id: 'bda', name: 'Iron Maiden', where: 'Mid-Atlantic, 22,000 ft', tanker: 'bda', turb: 0.55, sky: 'day',
+    { id: 'bda', name: 'Iron Maiden', where: 'Mid-Atlantic, 22,000 ft', tanker: 'bda', turb: 0.4, sky: 'day',
       V: 145, rho: 0.62, goal: 1500, flow: 2600, limit: 240, turn: 0,
       brief: 'KC-135 boom with a drogue adapter: a short hose, a hard steel basket and no reel. No lights either. Close gently (over 4 kt bends the probe), then push in until the hose bows into a gentle curve.' },
     { id: 'night', name: 'Night Atlantic', where: 'West of the Azores, 21,000 ft', tanker: 'kc130', turb: 0.8, sky: 'night',
@@ -301,7 +301,7 @@
       } else {
         const ratio = D / (this.L * this.sr0);
         this.bend = ratio;
-        if (ratio < 0.26) return this._break('Hose kinked against the probe.');
+        if (ratio < 0.2) return this._break('Hose kinked against the probe.');
         if (D > this.L * this.sr0 + 0.12) { this.coupled = false; st.pulloffs++; this.emit('pulloff', 'Pulled off - hose straight.'); }
       }
       this.sideT = (off > 50 && tk.reel) ? (this.sideT || 0) + dt : 0;
