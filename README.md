@@ -30,6 +30,7 @@ screenshot.
 | 20 | 2026-12-08 | [Oxide](builds/2026-12-08-oxide/) | Game (rescue dying Apple II floppies: nibble-level majority vote, XOR-checksum repair, bit-slip realign, and copy-protection weak bits you must not fix) | [Play](https://phennova.github.io/daily-builds/builds/2026-12-08-oxide/) |
 | 21 | 2026-12-13 | [Seed 42](builds/2026-12-13-seed-42/) | Game (research-integrity sleuth: prove a paper's "data" is np.random.seed(42) with bit-exact NumPy/R/MATLAB/Python replicas, then judge fraud vs innocent jitter) | [Play](https://phennova.github.io/daily-builds/builds/2026-12-13-seed-42/) |
 | 22 | 2026-12-15 | [Forty](builds/2026-12-15-forty/) | Game (re-run the HDCP 1.x conspiracy attack: add keys by hand, eavesdrop and forge via key linearity, tear down 40 devices to GF(2) rank 40, mint your own KSV) | [Play](https://phennova.github.io/daily-builds/builds/2026-12-15-forty/) |
+| 23 | 2026-12-16 | [Basket Case](builds/2026-12-16-basket-case/) | Game (probe-and-drogue tanking in a Super Hornet: simulated hose in turbulent wake, reel response, your own bow wave, hose whip; 5 tanker legs to Kuwait) | [Play](https://phennova.github.io/daily-builds/builds/2026-12-16-basket-case/) |
 
 ## Rules of the house
 - Nothing basic: each build needs a distinctive idea, not a clone with a coat of paint.
