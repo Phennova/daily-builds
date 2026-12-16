@@ -99,7 +99,7 @@
     for (let k = 0; k < 60; k++) this._hoseStep(SUB, false);
   }
 
-  Sim.TANKERS = TANKERS; Sim.LEGS = LEGS; Sim.KT = KT;
+  Sim.TANKERS = TANKERS; Sim.LEGS = LEGS; Sim.KT = KT; Sim.DRAG = 0.3; // fore-aft speed damping (1/s)
   Sim.GEOM = { PROBE, PROBE_ROOT, NOSE_SRC, CANOPY, NOSE_A, NOSE_B, NOSE_R, BASKET_R, THROAT_R, BOW_R };
 
   const P = Sim.prototype;
@@ -226,10 +226,10 @@
     r.thr = clamp(inp.thr, 0, 1);
     r.eng += (r.thr - r.eng) * dt / 0.9;
     const g = this.gu;
-    const ax = G * Math.tan(r.phi) - 0.25 * r.v[0] + 0.45 * g[0];
+    const ax = G * Math.tan(r.phi) - 0.5 * r.v[0] + 0.45 * g[0];
     const vyCmd = lv.V * Math.sin(r.gam);
     const ay = (vyCmd - r.v[1]) / 0.35 + 0.7 * g[1];
-    const az = -5.0 * (r.eng - r.t0) - 0.08 * r.v[2] + 0.25 * g[2];
+    const az = -5.0 * (r.eng - r.t0) - Sim.DRAG * r.v[2] + 0.25 * g[2];
     r.v[0] += ax * dt; r.v[1] += ay * dt; r.v[2] += az * dt;
     r.e[0] += r.v[0] * dt; r.e[1] += r.v[1] * dt; r.e[2] += r.v[2] * dt;
   };
@@ -455,7 +455,7 @@
       if (mode === 'ram') vzd = -closeKt / KT;
     }
     const azd = (vzd - r.v[2]) * 1.4;
-    const thr = clamp(r.t0 - (azd + 0.08 * r.v[2]) / 5.0 + (r.eng - r.thr) * 0, 0, 1);
+    const thr = clamp(r.t0 - (azd + Sim.DRAG * r.v[2]) / 5.0 + (r.eng - r.thr) * 0, 0, 1);
     return { sx, sy, thr, mem };
   };
 

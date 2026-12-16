@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1220">
+<title>Basket Case - probe-and-drogue refuelling</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Cockpit view behind the tanker"></canvas>
+
+<div id="toast" aria-live="polite"></div>
+
+<div id="topbar">
+  <button id="btnPause" class="icon" aria-label="Pause">II</button>
+  <button id="btnMute" class="icon" aria-label="Mute">&#9835;</button>
+</div>
+
+<div id="touch" hidden>
+  <div id="thr"><div id="thrTrim"></div><div id="thrKnob"></div><span>THR</span></div>
+  <div id="stickZone"><div id="stickBase"><div id="stickKnob"></div></div><span>drag to fly</span></div>
+  <button id="btnBreak" aria-label="Back off">BACK<br>OFF</button>
+</div>
+
+<section id="title" class="panel">
+  <h1>BASKET CASE</h1>
+  <p class="sub">Probe-and-drogue tanking in a Super Hornet. Five legs, one ferry flight east.</p>
+  <p>The basket is the end of a simulated hose flapping in the tanker's wake. Your own nose pushes it away as you arrive.
+    Close too fast and the hose whips. Fly the tanker, not the basket.</p>
+  <div class="row">
+    <button id="btnStart" class="primary">Start ferry</button>
+    <button id="btnLegs">Choose leg</button>
+    <button id="btnHow">How to fly</button>
+  </div>
+  <div class="row small">
+    <label><input type="checkbox" id="optInvert"> Invert pitch (flight-sim style)</label>
+    <label><input type="checkbox" id="optReduced"> Reduced motion</label>
+  </div>
+</section>
+
+<section id="legs" class="panel" hidden>
+  <h2>Ferry log</h2>
+  <ol id="legList"></ol>
+  <div class="row"><button class="back">Back</button></div>
+</section>
+
+<section id="how" class="panel" hidden>
+  <h2>How to fly</h2>
+  <ul>
+    <li><b>Throttle</b> sets closure. Tiny changes matter: trim is the notch, a few % above it = a few knots of closure.</li>
+    <li><b>Stick</b> banks and climbs. The Hornet drifts, so lead your corrections and let them settle.</li>
+    <li>Sit about 4 m behind the basket (pre-contact), line up, then close at <b>2-3 kt</b> (watch CLS in the HUD).</li>
+    <li>As you arrive the basket rides <b>up and right</b> on your nose's bow wave: aim a little low and left of it.</li>
+    <li>Plugged? Keep pushing until the pod light goes <b style="color:#4f7">green</b> (hose ~1.5 m in), then hold. Too far in = amber flashing.</li>
+    <li>Over ~5 kt the reel can't take up the slack and the hose <b>whips</b> (watch the chase cam). Under 1 kt: soft contact, no latch.</li>
+  </ul>
+  <table class="keys">
+    <tr><td>Keyboard</td><td>W A S D / arrows = stick &nbsp; R / F = throttle (+/- too) &nbsp; Space = back off &nbsp; P = pause &nbsp; M = mute</td></tr>
+    <tr><td>Touch</td><td>Left slider = throttle &nbsp; drag anywhere on the right = stick &nbsp; BACK OFF button</td></tr>
+  </table>
+  <div class="row"><button class="back">Back</button></div>
+</section>
+
+<section id="brief" class="panel" hidden>
+  <p class="kicker" id="briefLeg"></p>
+  <h2 id="briefName"></h2>
+  <p class="where" id="briefWhere"></p>
+  <p id="briefText"></p>
+  <p class="facts" id="briefFacts"></p>
+  <div class="row"><button id="btnFly" class="primary">Fly</button><button class="back">Menu</button></div>
+</section>
+
+<section id="debrief" class="panel" hidden>
+  <p class="kicker" id="dbLeg"></p>
+  <h2 id="dbHead"></h2>
+  <p class="stars" id="dbStars"></p>
+  <p id="dbLine"></p>
+  <p class="facts" id="dbFacts"></p>
+  <div class="row"><button id="btnNext" class="primary">Next leg</button><button id="btnRetry">Retry</button><button class="back">Menu</button></div>
+</section>
+
+<section id="paused" class="panel" hidden>
+  <h2>Paused</h2>
+  <div class="row"><button id="btnResume" class="primary">Resume</button><button id="btnRestart">Restart leg</button><button class="back">Menu</button></div>
+</section>
+
+<section id="finish" class="panel" hidden>
+  <p class="kicker">Ferry complete</p>
+  <h2>Feet dry: Kuwait</h2>
+  <p id="finLine"></p>
+  <ol id="finList" class="log"></ol>
+  <div class="row"><button id="btnAgain" class="primary">Fly it again</button><button class="back">Menu</button></div>
+</section>
+
+<script src="sim.js"></script>
+<script src="render.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
