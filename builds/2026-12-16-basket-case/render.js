@@ -212,7 +212,7 @@
       list.sort((a, b) => b[4] - a[4]);
       const night = sim.leg.sky === 'night';
       for (const c of list) {
-        const a = (night ? 0.10 : 0.55) * clamp((12000 - c[4]) / 6000, 0, 1);
+        const a = (night ? 0.10 : 0.5) * clamp((12000 - c[4]) / 6000, 0, 1) * clamp(W * 0.12 / c[2], 0.15, 1);
         g.fillStyle = pal.cloud + a.toFixed(3) + ')';
         g.beginPath(); g.ellipse(c[0], c[1], c[2] * 1.6, c[2] * 0.28, -roll, 0, TAU); g.fill();
       }
@@ -432,7 +432,7 @@
     g.beginPath(); g.moveTo(-10, H * 0.62); g.quadraticCurveTo(W * 0.04, -H * 0.05, W * 0.3, -H * 0.04); g.stroke();
     g.beginPath(); g.moveTo(W + 10, H * 0.62); g.quadraticCurveTo(W * 0.96, -H * 0.05, W * 0.7, -H * 0.04); g.stroke();
     // HUD combiner glass
-    const hw = Math.min(W * 0.26, 260), hx = W * 0.5 - hw / 2, hy = H * 0.86 - hw * 0.62;
+    const hw = H > W ? Math.min(W * 0.56, 260) : Math.min(W * 0.26, 260), hx = W * 0.5 - hw / 2, hy = H * 0.86 - hw * 0.62;
     g.fillStyle = 'rgba(140,200,160,0.05)'; g.strokeStyle = 'rgba(120,130,140,0.35)'; g.lineWidth = 1.5;
     g.beginPath(); g.rect(hx, hy, hw, hw * 0.62); g.fill(); g.stroke();
     // canopy reflection streak

@@ -301,7 +301,7 @@
       } else {
         const ratio = D / (this.L * this.sr0);
         this.bend = ratio;
-        if (ratio < 0.36) return this._break('Hose kinked against the probe.');
+        if (ratio < 0.26) return this._break('Hose kinked against the probe.');
         if (D > this.L * this.sr0 + 0.12) { this.coupled = false; st.pulloffs++; this.emit('pulloff', 'Pulled off - hose straight.'); }
       }
       this.sideT = (off > 50 && tk.reel) ? (this.sideT || 0) + dt : 0;

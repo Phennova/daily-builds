@@ -120,7 +120,7 @@
     while (toastEl.children.length > 3) toastEl.removeChild(toastEl.firstChild);
     setTimeout(() => { d.style.opacity = '0'; setTimeout(() => d.remove(), 450); }, 2600);
   }
-  let coachT = 0, lastCoach = '';
+  let coachT = 0, lastCoach = '', lastSlap = -9;
   function coach(dt) {
     coachT -= dt; if (coachT > 0 || sim.failed || sim.done) return;
     const ck = sim.closureKt(), tip = sim.probeTip(), d = sim.p[sim.tk.segs];
@@ -154,7 +154,7 @@
         case 'noflow': if (!sim.done && !sim.failed) toast('Flow stopped.', 'bad'); break;
         case 'done': toast('Fuel complete. Disconnect.', 'good'); break;
         case 'rim': case 'spokes': toast(ev.msg, 'bad'); ren.spawn('spark', d, 22); ren.shake = Math.max(ren.shake, 0.5); break;
-        case 'slap': toast(ev.msg, 'bad'); ren.shake = Math.max(ren.shake, 0.9); break;
+        case 'slap': if (clock - lastSlap > 2.5) toast(ev.msg + ' Back off and reset.', 'bad'); lastSlap = clock; ren.shake = Math.max(ren.shake, 0.9); break;
         case 'whip': toast(ev.msg, 'bad'); ren.shake = Math.max(ren.shake, 0.6); break;
         case 'pulloff': case 'sideload': toast(ev.msg, 'bad'); ren.spawn('fuel', d, 40); break;
         case 'break': toast(ev.msg, 'bad'); ren.spawn('chunk', sim.probeTip(), 14); ren.spawn('fuel', d, 50); ren.shake = 1.2; break;
